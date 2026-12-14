@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start 21 — Ingliz tili kursi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--accent:#58a6ff;--accent2:#3fb950;--danger:#f85149;--warn:#d29922;--text:#e6edf3;--muted:#8b949e;--radius:10px;}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+  #sidebar{width:280px;min-width:280px;background:var(--surface);border-right:1px solid var(--border);height:100vh;position:sticky;top:0;overflow-y:auto;display:flex;flex-direction:column;}
+  #sidebar::-webkit-scrollbar{width:4px}
+  #sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+  .logo{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+  .logo h1{font-size:1.3rem;font-weight:700;color:var(--accent);letter-spacing:-.5px}
+  .logo p{font-size:.75rem;color:var(--muted);margin-top:4px}
+  .progress-wrap{padding:14px 20px;border-bottom:1px solid var(--border)}
+  .progress-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+  .progress-bar{height:5px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;width:0%}
+  nav{padding:10px 0 20px}
+  .nav-section{padding:8px 20px 4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;font-size:.82rem;color:var(--muted);transition:all .15s;position:relative}
+  .nav-item:hover{color:var(--text);background:var(--surface2)}
+  .nav-item.active{color:var(--accent);background:rgba(88,166,255,.08)}
+  .nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+  .nav-item.done .nav-dot{background:var(--accent2)}
+  .nav-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;transition:.2s}
+  .nav-num{font-family:'Fira Code',monospace;font-size:.68rem;color:var(--muted);min-width:22px}
+  main{flex:1;overflow-y:auto;padding:0}
+  main::-webkit-scrollbar{width:6px}
+  main::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+  .hero{padding:60px 48px 40px;background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#0d1117 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;background:radial-gradient(circle,rgba(88,166,255,.08) 0%,transparent 70%);pointer-events:none}
+  .hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.2);color:var(--accent);font-size:.72rem;font-weight:500;padding:4px 12px;border-radius:99px;margin-bottom:20px}
+  .hero h2{font-size:2.4rem;font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+  .hero h2 span{color:var(--accent)}
+  .hero p{color:var(--muted);font-size:.95rem;max-width:520px;line-height:1.7}
+  .hero-stats{display:flex;gap:32px;margin-top:28px}
+  .stat{display:flex;flex-direction:column;gap:3px}
+  .stat-num{font-size:1.5rem;font-weight:700;color:var(--text)}
+  .stat-label{font-size:.72rem;color:var(--muted)}
+  .lesson-page{display:none;padding:40px 48px;max-width:860px}
+  .lesson-page.active{display:block}
+  .lesson-header{margin-bottom:32px}
+  .lesson-tag{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--accent);margin-bottom:8px}
+  .lesson-title{font-size:1.9rem;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+  .lesson-desc{color:var(--muted);font-size:.9rem;line-height:1.7}
+  .theory-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+  .theory-card h3{font-size:.95rem;font-weight:600;margin-bottom:12px;color:var(--accent)}
+  .theory-card p,.theory-card li{font-size:.88rem;line-height:1.8;color:#c9d1d9}
+  .theory-card ul,.theory-card ol{padding-left:20px;margin-top:8px}
+  .theory-card li{margin-bottom:6px}
+  .example-box{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:12px 0;font-size:.85rem}
+  .example-box .en{color:var(--text);font-weight:500}
+  .example-box .uz{color:var(--muted);margin-top:4px;font-size:.8rem}
+  .formula{background:rgba(88,166,255,.07);border:1px solid rgba(88,166,255,.2);border-radius:8px;padding:14px 18px;margin:12px 0;font-family:'Fira Code',monospace;font-size:.85rem;color:var(--accent)}
+  .sodda-card{background:linear-gradient(135deg,rgba(63,185,80,.06),rgba(88,166,255,.06));border:1px solid rgba(63,185,80,.25);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+  .sodda-card h3{font-size:.95rem;font-weight:600;margin-bottom:12px;color:var(--accent2)}
+  .sodda-card p,.sodda-card li{font-size:.88rem;line-height:1.8;color:#c9d1d9}
+  .sodda-card ul{padding-left:20px;margin-top:8px}
+  .sodda-card li{margin-bottom:6px}
+  .warn-box{background:rgba(210,153,34,.08);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;font-size:.84rem;color:#e3b341}
+  .table-wrap{overflow-x:auto;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:.83rem}
+  th{background:var(--surface2);color:var(--muted);font-weight:600;text-align:left;padding:10px 14px;border:1px solid var(--border)}
+  td{padding:10px 14px;border:1px solid var(--border);color:#c9d1d9;line-height:1.6}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .test-section{margin-top:36px}
+  .test-section h3{font-size:1.1rem;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .test-section h3::after{content:'';flex:1;height:1px;background:var(--border)}
+  .hard-badge{display:inline-block;background:rgba(248,81,73,.15);color:var(--danger);border:1px solid rgba(248,81,73,.3);font-size:.65rem;padding:2px 8px;border-radius:99px;margin-left:8px;font-weight:600}
+  .question-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:14px}
+  .question-card.hard-q{border-color:rgba(248,81,73,.25);background:rgba(248,81,73,.03)}
+  .question-card .q-num{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--muted);margin-bottom:8px}
+  .question-card .q-text{font-size:.9rem;font-weight:500;margin-bottom:16px;line-height:1.6}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .option{display:flex;align-items:center;gap:12px;padding:10px 16px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.85rem;transition:all .15s;background:var(--surface2)}
+  .option:hover{border-color:var(--accent);color:var(--text)}
+  .option.selected{border-color:var(--accent);background:rgba(88,166,255,.1);color:var(--text)}
+  .option.correct{border-color:var(--accent2);background:rgba(63,185,80,.1);color:var(--accent2)}
+  .option.wrong{border-color:var(--danger);background:rgba(248,81,73,.1);color:var(--danger)}
+  .option-letter{width:24px;height:24px;border-radius:6px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;flex-shrink:0}
+  .q-feedback{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.82rem;display:none}
+  .q-feedback.show{display:block}
+  .q-feedback.ok{background:rgba(63,185,80,.08);color:var(--accent2);border:1px solid rgba(63,185,80,.2)}
+  .q-feedback.fail{background:rgba(248,81,73,.08);color:var(--danger);border:1px solid rgba(248,81,73,.2)}
+  .check-btn{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn{padding:9px 22px;border-radius:8px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .15s;font-family:'Inter',sans-serif}
+  .btn-primary{background:var(--accent);color:#0d1117}
+  .btn-primary:hover{background:#79c0ff}
+  .btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn-outline:hover{background:rgba(88,166,255,.1)}
+  .score-badge{display:none;padding:8px 18px;border-radius:99px;font-size:.82rem;font-weight:600}
+  .score-badge.show{display:inline-flex;align-items:center;gap:6px}
+  .fill-input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:7px 12px;color:var(--text);font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:.15s;min-width:140px}
+  .fill-input:focus{border-color:var(--accent)}
+  .mob-toggle{display:none;position:fixed;bottom:20px;right:20px;z-index:100;background:var(--accent);color:#0d1117;border:none;border-radius:50%;width:48px;height:48px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 20px rgba(88,166,255,.4)}
+  @media(max-width:768px){#sidebar{position:fixed;left:-280px;z-index:50;transition:.25s}#sidebar.open{left:0}.mob-toggle{display:flex;align-items:center;justify-content:center}.lesson-page,.hero{padding:24px 20px}.hero h2{font-size:1.6rem}}
+  .irr-base{color:var(--accent)}.irr-past{color:var(--warn)}.irr-pp{color:var(--accent2)}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:36px 48px}
+  @media(max-width:768px){.home-grid{padding:20px}}
+  .lesson-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:all .2s}
+  .lesson-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .lesson-card .lc-num{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--muted)}
+  .lesson-card .lc-title{font-size:.88rem;font-weight:500;margin-top:6px;line-height:1.4}
+  .lesson-card .lc-status{margin-top:10px;font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .dot-green{width:6px;height:6px;border-radius:50%;background:var(--accent2)}.dot-grey{width:6px;height:6px;border-radius:50%;background:var(--border)}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div class="logo"><h1>Start 21</h1><p>Ingliz tili — B1/B2 darajasi</p></div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Umumiy progress</span><span id="prog-text">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+  <nav id="nav-menu">
+    <div class="nav-section">Kirish</div>
+    <div class="nav-item" onclick="showPage('home')" id="nav-home"><span class="nav-dot"></span><span>Bosh sahifa</span></div>
+    <div class="nav-item" onclick="showPage('norms')" id="nav-norms"><span class="nav-dot"></span><span>Odob-axloq normasi</span></div>
+    <div class="nav-item" onclick="showPage('irregular')" id="nav-irregular"><span class="nav-dot"></span><span>Irregular verbs</span></div>
+    <div class="nav-section">Darslar</div>
+  </nav>
+</div>
+<main id="main-content">
+  <div id="page-home" class="lesson-page active">
+    <div class="hero">
+      <div class="hero-tag">📚 Start 21 — To'liq kurs</div>
+      <h2>Ingliz tilini <span>professional</span> darajada o'rganing</h2>
+      <p>Har bir mavzu bo'yicha batafsil nazariya, misollar va 12 ta test. Har darsning oxirida <strong>Sodda tushunish yo'li</strong> bo'limi — qoidalar qayerdan kelgan va boshqa mavzular bilan qanday farq qiladi.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">24</div><div class="stat-label">Dars</div></div>
+        <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Test savoli</div></div>
+        <div class="stat"><div class="stat-num">B1–B2</div><div class="stat-label">Daraja</div></div>
+      </div>
+    </div>
+    <div class="home-grid" id="home-grid"></div>
+  </div>
+  <div id="page-norms" class="lesson-page">
+    <div class="lesson-header"><div class="lesson-tag">KIRISH</div><div class="lesson-title">Start 21 Odob-axloq normasi</div><div class="lesson-desc">Kursda ishlash qoidalari va o'quvchi majburiyatlari.</div></div>
+    <div class="theory-card"><h3>📋 Asosiy qoidalar</h3><ul><li>Har bir darsni tartib bilan o'rganing.</li><li>Testlarni kitob yoki lug'atsiz bajaring.</li><li>Har kuni kamida 30 daqiqa ingliz tili bilan shug'ullaning.</li><li>Xatolaringizdan qo'rqmang — xato qilish o'rganishning bir qismi.</li><li>Yangi so'zlarni daftar yoki ilovaga yozib boring.</li><li>Tinglash va gapirish mashqlarini ham qo'shib bajaring.</li></ul></div>
+  </div>
+  <div id="page-irregular" class="lesson-page">
+    <div class="lesson-header"><div class="lesson-tag">ASOSLAR</div><div class="lesson-title">Irregular Verbs — Noto'g'ri fe'llar</div><div class="lesson-desc">Ingliz tilida ko'p ishlatiladigan noto'g'ri fe'llar ro'yxati va ularning 3 shakli.</div></div>
+    <div class="theory-card"><h3>📖 Noto'g'ri fe'llar nima?</h3><p>Ingliz tilida ko'pchilik fe'llar Past Tense va Past Participle shaklini <strong>-ed</strong> qo'shimchasi bilan hosil qiladi (regular verbs). Lekin noto'g'ri fe'llarda bu shakl alohida yodlanadi.</p><div class="formula">Base form → Past Simple → Past Participle</div></div>
+    <div class="table-wrap"><table><tr><th>Base Form</th><th>Past Simple</th><th>Past Participle</th><th>Ma'nosi</th></tr><tr><td class="irr-base">be</td><td class="irr-past">was/were</td><td class="irr-pp">been</td><td>bo'lmoq</td></tr><tr><td class="irr-base">begin</td><td class="irr-past">began</td><td class="irr-pp">begun</td><td>boshlamoq</td></tr><tr><td class="irr-base">break</td><td class="irr-past">broke</td><td class="irr-pp">broken</td><td>sindirmoq</td></tr><tr><td class="irr-base">bring</td><td class="irr-past">brought</td><td class="irr-pp">brought</td><td>olib kelmoq</td></tr><tr><td class="irr-base">buy</td><td class="irr-past">bought</td><td class="irr-pp">bought</td><td>sotib olmoq</td></tr><tr><td class="irr-base">catch</td><td class="irr-past">caught</td><td class="irr-pp">caught</td><td>ushlash</td></tr><tr><td class="irr-base">choose</td><td class="irr-past">chose</td><td class="irr-pp">chosen</td><td>tanlash</td></tr><tr><td class="irr-base">come</td><td class="irr-past">came</td><td class="irr-pp">come</td><td>kelmoq</td></tr><tr><td class="irr-base">do</td><td class="irr-past">did</td><td class="irr-pp">done</td><td>qilmoq</td></tr><tr><td class="irr-base">drink</td><td class="irr-past">drank</td><td class="irr-pp">drunk</td><td>ichmoq</td></tr><tr><td class="irr-base">drive</td><td class="irr-past">drove</td><td class="irr-pp">driven</td><td>haydash</td></tr><tr><td class="irr-base">eat</td><td class="irr-past">ate</td><td class="irr-pp">eaten</td><td>yemoq</td></tr><tr><td class="irr-base">fall</td><td class="irr-past">fell</td><td class="irr-pp">fallen</td><td>yiqilmoq</td></tr><tr><td class="irr-base">feel</td><td class="irr-past">felt</td><td class="irr-pp">felt</td><td>his qilmoq</td></tr><tr><td class="irr-base">find</td><td class="irr-past">found</td><td class="irr-pp">found</td><td>topmoq</td></tr><tr><td class="irr-base">fly</td><td class="irr-past">flew</td><td class="irr-pp">flown</td><td>uchmoq</td></tr><tr><td class="irr-base">forget</td><td class="irr-past">forgot</td><td class="irr-pp">forgotten</td><td>unutmoq</td></tr><tr><td class="irr-base">get</td><td class="irr-past">got</td><td class="irr-pp">got/gotten</td><td>olmoq</td></tr><tr><td class="irr-base">give</td><td class="irr-past">gave</td><td class="irr-pp">given</td><td>bermoq</td></tr><tr><td class="irr-base">go</td><td class="irr-past">went</td><td class="irr-pp">gone</td><td>bormoq</td></tr><tr><td class="irr-base">have</td><td class="irr-past">had</td><td class="irr-pp">had</td><td>ega bo'lmoq</td></tr><tr><td class="irr-base">hear</td><td class="irr-past">heard</td><td class="irr-pp">heard</td><td>eshitmoq</td></tr><tr><td class="irr-base">know</td><td class="irr-past">knew</td><td class="irr-pp">known</td><td>bilmoq</td></tr><tr><td class="irr-base">leave</td><td class="irr-past">left</td><td class="irr-pp">left</td><td>ketmoq</td></tr><tr><td class="irr-base">lose</td><td class="irr-past">lost</td><td class="irr-pp">lost</td><td>yo'qotmoq</td></tr><tr><td class="irr-base">make</td><td class="irr-past">made</td><td class="irr-pp">made</td><td>yasash</td></tr><tr><td class="irr-base">meet</td><td class="irr-past">met</td><td class="irr-pp">met</td><td>uchrashoq</td></tr><tr><td class="irr-base">run</td><td class="irr-past">ran</td><td class="irr-pp">run</td><td>yugurmoq</td></tr><tr><td class="irr-base">say</td><td class="irr-past">said</td><td class="irr-pp">said</td><td>aytmoq</td></tr><tr><td class="irr-base">see</td><td class="irr-past">saw</td><td class="irr-pp">seen</td><td>ko'rmoq</td></tr><tr><td class="irr-base">speak</td><td class="irr-past">spoke</td><td class="irr-pp">spoken</td><td>gapirmoq</td></tr><tr><td class="irr-base">swim</td><td class="irr-past">swam</td><td class="irr-pp">swum</td><td>suzmoq</td></tr><tr><td class="irr-base">take</td><td class="irr-past">took</td><td class="irr-pp">taken</td><td>olmoq</td></tr><tr><td class="irr-base">teach</td><td class="irr-past">taught</td><td class="irr-pp">taught</td><td>o'qitmoq</td></tr><tr><td class="irr-base">think</td><td class="irr-past">thought</td><td class="irr-pp">thought</td><td>o'ylamoq</td></tr><tr><td class="irr-base">write</td><td class="irr-past">wrote</td><td class="irr-pp">written</td><td>yozmoq</td></tr></table></div>
+    <div class="sodda-card"><h3>💡 Irregular Verbs — Sodda tushunish yo'li</h3><p><strong>🔑 Qayerdan kelgan?</strong> Bu fe'llar Old English (Qadimgi ingliz tili, 500-1100 yillar) davridan qolgan. O'sha paytda fe'llar tovush o'zgarishi orqali ifodalangan. Regular (-ed) fe'llar esa Frantsuz tilidan kirib kelgan (1066 yildan keyin).</p><div class="warn-box">⚠️ Eng ko'p xato: "goed" (noto'g'ri) → went ✅ | "knowed" → knew ✅ | "thinked" → thought ✅</div><p><strong>💡 Eslab qolish usuli:</strong> Ularni guruhlab yodlang:</p><ul><li><strong>A→O→O:</strong> drive→drove→driven, write→wrote→written</li><li><strong>Barcha bir xil:</strong> put→put→put, cut→cut→cut</li><li><strong>A→A→A o'zgarish:</strong> sing→sang→sung, swim→swam→swum</li></ul></div>
+    <div class="test-section"><h3>🧪 Test: Irregular Verbs (12 savol)</h3><div id="tests-irregular"></div><div class="check-btn"><button class="btn btn-primary" onclick="checkTests('irregular')">Tekshirish</button><button class="btn btn-outline" onclick="resetTests('irregular')">Qayta boshlash</button><span class="score-badge" id="score-irregular"></span></div></div>
+  </div>
+</main>
+<button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+<script>
+const LESSONS=[
+{id:'l1',num:'01',title:'Have something done',desc:'Biror narsani boshqaga qildirish konstruksiyasi.',
+theory:[
+{h:'Have smth done — tushuntirish',body:'<p>Bu konstruksiya biror ishni o\'zing qilmasdan, boshqa birov yoki mutaxassisga qildirganda ishlatiladi.</p><div class="formula">Subject + have/has/had + object + Past Participle</div>'},
+{h:'Qachon ishlatiladi?',body:'<ul><li>Soch oldirmoq: <em>I have my hair cut.</em></li><li>Mashina ta\'mirlatmoq: <em>She had her car repaired.</em></li><li>Uy bo\'yatmoq: <em>We are having our house painted.</em></li></ul>'},
+{h:'Misollar',body:'<div class="example-box"><div class="en">I have my teeth checked every year.</div><div class="uz">Men har yili tishlarimni tekshirtiraman.</div></div><div class="example-box"><div class="en">She had her phone fixed yesterday.</div><div class="uz">U kecha telefonini ta\'mirlatdi.</div></div>'},
+{h:'Salbiy va so\'roq shakli',body:'<div class="formula">I don\'t have my hair cut at home.<br>Do you have your car washed regularly?<br>Did she have her dress made?</div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Oddiy tushuntirish:</strong> Siz ish buyurtma berasiz — professional bajaradi. Sartarosh, ustachi, shifokor — ular qiladi, siz faqat "qildirdingiz".</p><div class="example-box"><div class="en">✂️ I have my hair cut → Sartarosh qirqadi, men buyurtma beraman</div><div class="uz">Siz qirqmayapman — qirqdiraman!</div></div><p><strong>📌 Eslab qolish:</strong></p><div class="formula">HAVE + [NARSA] + [PP] ← Narsa DOIM o\'rtada!</div><div class="warn-box">⚠️ PASSIVE bilan ADASHMASLIK:<br>My hair was cut. → Kim qildi? Noma\'lum (Passive)<br>I had my hair cut. → Men qildirdim (Have smth done)<br><br>⚠️ "Had stolen" tuzoq!<br>I had my wallet stolen = kimdir o\'g\'irladi (yomon narsa bo\'ldi)<br>I had someone steal = men o\'g\'irlatdim (bu noto\'g\'ri ishlatish!)</div><p><strong>📚 Qayerdan kelgan?</strong> Old English "habban" (ega bo\'lmoq) dan. XIX asrda professional xizmatlar ko\'payishi bilan bu konstruksiya keng tarqalgan.</p>'}
+],
+tests:[
+{q:'She _____ her nails done every week.',opts:['has','have','is','does'],ans:0,exp:'"She" bilan "has" ishlatiladi.'},
+{q:'They _____ their roof repaired last summer.',opts:['had','have','has','are having'],ans:0,exp:'Last summer → o\'tgan zamon → "had".'},
+{q:'I want to _____ my car washed.',opts:['have','has','had','having'],ans:0,exp:'"Want to" + base form → "have".'},
+{q:'We are _____ our flat renovated.',opts:['having','have','has','had'],ans:0,exp:'"Are having" → hozir davom etayotgan.'},
+{q:'Did you _____ your photo taken?',opts:['have','has','had','having'],ans:0,exp:'"Did" + base form → "have".'},
+{q:'She doesn\'t _____ her homework checked.',opts:['have','has','had','having'],ans:0,exp:'"Doesn\'t" + base form → "have".'},
+{q:'He _____ his hair cut yesterday.',opts:['had','has','is having','have'],ans:0,exp:'"Yesterday" → o\'tgan zamon → "had".'},
+{q:'They are going to _____ the windows cleaned.',opts:['have','has','had','having'],ans:0,exp:'"Going to" + base form → "have".'},
+{q:'We need to have the contract _____ by a lawyer.',opts:['checking','to check','check','checked'],ans:3,exp:'"Have + object + Past Participle" → "checked". "Check" emas, "checked"!'},
+{q:'I had my wallet _____ while I was on holiday.',opts:['steal','stealing','to steal','stolen'],ans:3,exp:'"Had + obj + PP" → "stolen". Bu yerda yomon narsa yuz berdi (siz buyurtma bermagansiz!).'},
+{q:'_____ you ever had your eyes tested by a doctor?',opts:['Did','Do','Was','Have'],ans:3,exp:'"Have you ever had..." — Present Perfect so\'roq shakli.'},
+{q:'She is having her wedding dress _____ by a designer.',opts:['make','to make','making','made'],ans:3,exp:'"Is having + obj + PP" → "made". Hozir davom etayotgan jarayon.'}
+]},
+{id:'l2',num:'02',title:'Relative Clause 1',desc:'Aniqlovchi ergash gaplar — who, which, that.',
+theory:[
+{h:'Relative Clause nima?',body:'<p>Relative clause asosiy gapga qo\'shimcha ma\'lumot beruvchi qism. <strong>Who, which, that, whom, whose</strong> so\'zlari bilan boshlanadi.</p>'},
+{h:'WHO — odamlar uchun',body:'<div class="formula">antecedent (odam) + who + fe\'l</div><div class="example-box"><div class="en">The woman who lives next door is a doctor.</div><div class="uz">Qo\'shni uyda yashaydigan ayol — shifokor.</div></div>'},
+{h:'WHICH — narsalar/hayvonlar uchun',body:'<div class="example-box"><div class="en">The book which I bought is very interesting.</div><div class="uz">Men sotib olgan kitob juda qiziqarli.</div></div>'},
+{h:'THAT — odamlar ham, narsalar ham (defining)',body:'<div class="example-box"><div class="en">The car that he drives is expensive.</div><div class="uz">U haydaydigan mashina qimmat.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Kalit so\'z:</strong></p><div class="formula">WHO → W-H-O = odam (who is a person?)<br>WHICH → narsa (which thing?)<br>THAT → ikkalasi ham (defining\'da)</div><div class="warn-box">⚠️ ADASHMASLIK:<br>WHOM = ob\'ekt (kimga, kimni) — fe\'ldan keyin emas, old preposition bilan:<br>"The man who I saw" ✅ (norasmiy)<br>"The man whom I saw" ✅ (rasmiy)<br>"To whom did you speak?" ✅<br><br>EVERYTHING/SOMETHING/NOTHING + THAT (which emas!):<br>"Everything that he said was true." ✅<br>"Everything which he said..." ❌</div><p><strong>📚 Qayerdan kelgan?</strong> Old English "þe" (the) so\'zidan relative marker sifatida foydalanilgan. XII–XIII asrlarda "who/which/that" alohida relative pronoun sifatida mustahkamlangan.</p>'}
+],
+tests:[
+{q:'The man _____ called you is my uncle.',opts:['who','which','whom','whose'],ans:0,exp:'"Who" odamlar uchun (subject position).'},
+{q:'The book _____ is on the table belongs to Ali.',opts:['which','who','whom','whose'],ans:0,exp:'"Which" narsalar uchun.'},
+{q:'The girl _____ dress is red is my sister.',opts:['whose','who','which','that'],ans:0,exp:'"Whose" egalik bildiradi.'},
+{q:'This is the film _____ I told you about.',opts:['that','who','whom','whose'],ans:0,exp:'"That/which" film — narsa.'},
+{q:'The students _____ passed the test celebrated.',opts:['who','which','whose','whom'],ans:0,exp:'"Who" — students = odamlar.'},
+{q:'He ate the pizza _____ I had made.',opts:['that','who','whose','whom'],ans:0,exp:'"That/which" — pizza narsa.'},
+{q:'The doctor _____ treated me was very kind.',opts:['who','which','whose','whom'],ans:0,exp:'"Who" — doctor = odam.'},
+{q:'Is this the house _____ Jack built?',opts:['that','who','whose','whom'],ans:0,exp:'"That/which" — house narsa.'},
+{q:'Everything _____ he told me was a lie.',opts:['which','whom','who','that'],ans:3,exp:'"Everything" dan keyin FAQAT "that", "which" emas! Bu eng ko\'p uchraydigan xato.'},
+{q:'The man to _____ I gave the letter never replied.',opts:['who','which','that','whom'],ans:3,exp:'Preposition (to) dan keyin FAQAT "whom", "who" emas! Bu rasmiy ingliz tilidir.'},
+{q:'She is the only student _____ solved the problem correctly.',opts:['which','whose','whom','that'],ans:3,exp:'"The only" + "the first" + "the last" dan keyin "that" afzal, "who" emas.'},
+{q:'Is there anyone _____ can explain this to me?',opts:['which','whose','whom','who'],ans:3,exp:'"Anyone" = odam → "who". "Which" narsalar uchun.'}
+]},
+{id:'l3',num:'03',title:'Relative Clause 2',desc:'Aniqlovchi va izohlash ergash gaplari (defining vs non-defining).',
+theory:[
+{h:'Defining Relative Clause',body:'<p>Antecedentni aniq belgilaydi. Vergulsiz yoziladi. <strong>that</strong> ishlatish mumkin.</p><div class="example-box"><div class="en">The student who studies hard will pass.</div><div class="uz">Qattiq o\'qiydigan talaba o\'tadi.</div></div>'},
+{h:'Non-defining Relative Clause',body:'<p>Qo\'shimcha ma\'lumot beradi. <strong>Vergul</strong> bilan ajratiladi. <strong>That</strong> ishlatib bo\'lmaydi!</p><div class="example-box"><div class="en">My brother, who lives in London, is a doctor.</div><div class="uz">Mening akam, u Londonda yashaydi, shifokor.</div></div>'},
+{h:'Farq jadvali',body:'<div class="table-wrap"><table><tr><th>Defining</th><th>Non-defining</th></tr><tr><td>Vergulsiz</td><td>Vergul bilan</td></tr><tr><td>"that" mumkin</td><td>"that" MUMKIN EMAS</td></tr><tr><td>Zaruriy ma\'lumot</td><td>Qo\'shimcha ma\'lumot</td></tr><tr><td>Olib tashlansa — ma\'no o\'zgaradi</td><td>Olib tashlansa — gap mazmuni qoladi</td></tr></table></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Bir savolda tekshiring:</strong></p><div class="formula">Vergul bor → Non-defining → THAT TAQIQLANGAN!<br>Vergul yo\'q → Defining → that/who/which barchasi mumkin</div><div class="example-box"><div class="en">The woman who called is my aunt. (Defining — qaysi ayol? — qo\'ng\'iroq qilgan)<br>My aunt, who called, is a nurse. (Non-defining — qo\'shimcha ma\'lumot)</div></div><div class="warn-box">⚠️ "WHOSE" — egalik (possessive). Odam ham, narsa ham uchun:<br>The man whose car... → uning mashinasi<br>The house whose roof... → uning tomi ✅<br><br>⚠️ "THE ONLY", "THE FIRST", "THE LAST" + THAT (not which):<br>"The only thing THAT matters..." ✅<br>"The only thing WHICH matters..." ❌ (noto\'g\'ri)</div><p><strong>📚 Qayerdan kelgan?</strong> Non-defining clause Lotin "parenthetical clause" dan inglizchaga o\'tgan — muhim ma\'lumotni qavsga olish an\'anasidan.</p>'}
+],
+tests:[
+{q:'My mother, _____ is 50 years old, loves gardening.',opts:['who','that','which','whom'],ans:0,exp:'Non-defining (vergul bor) + odam → "who". "That" — TAQIQLANGAN!'},
+{q:'The letter _____ arrived today is for you.',opts:['that','whose','whom','—'],ans:0,exp:'Defining + narsa → "that/which".'},
+{q:'London, _____ is the capital of England, is very big.',opts:['which','that','who','whose'],ans:0,exp:'Non-defining (vergul) + shahar (narsa) → "which". "That" emas!'},
+{q:'The boy _____ bike was stolen reported to the police.',opts:['whose','who','which','that'],ans:0,exp:'"Whose bike" → uning velosipedi (egalik).'},
+{q:'She works for a company _____ makes software.',opts:['that','who','whom','whose'],ans:0,exp:'"Company" narsa → "that/which".'},
+{q:'My car, _____ I bought last year, broke down.',opts:['which','that','who','whose'],ans:0,exp:'Non-defining (vergul) + narsa → "which". "That" emas!'},
+{q:'The film _____ we saw last night was amazing.',opts:['that','whose','whom','who'],ans:0,exp:'"That/which" — narsa.'},
+{q:'The teacher _____ explains well is popular.',opts:['who','which','whose','that'],ans:0,exp:'Teacher odam → "who" afzal (defining\'da "that" ham mumkin).'},
+{q:'The only book _____ helped me was this one.',opts:['which','whom','whose','that'],ans:3,exp:'"The only" dan keyin FAQAT "that"! "Which" bu yerda ishlamaydi.'},
+{q:'The house, _____ roof is very old, needs repair.',opts:['which','that','who','whose'],ans:3,exp:'Non-defining (vergul) + egalik (roof = uning tomi) → "whose". "Which" emas!'},
+{q:'She wore a coat _____ colour I had never seen before.',opts:['which','that','who','whose'],ans:3,exp:'"Colour I had never seen" — coat ning rangi = egalik → "whose coat\'s colour" = "whose colour".'},
+{q:'The film, _____ was 3 hours long, won an Oscar.',opts:['that','who','whom','which'],ans:3,exp:'Non-defining (vergul bor) + narsa → "which". Non-defining\'da "that" MUMKIN EMAS!'}
+]},
+{id:'l4',num:'04',title:'Relative Clause 3',desc:'Where, when, why va olmoshsiz relative clauses.',
+theory:[
+{h:'WHERE — joy uchun',body:'<div class="example-box"><div class="en">The city where I was born is small.</div><div class="uz">Men tug\'ilgan shahar kichkina.</div></div>'},
+{h:'WHEN — vaqt uchun',body:'<div class="example-box"><div class="en">I remember the day when we first met.</div><div class="uz">Men biz birinchi uchrashgan kunni eslayman.</div></div>'},
+{h:'WHY — sabab uchun',body:'<div class="example-box"><div class="en">I don\'t know the reason why he left.</div><div class="uz">Men u ketgan sababni bilmayman.</div></div>'},
+{h:'Contact clause (olmoshsiz)',body:'<p>Ba\'zan relative pronoun tushirib qoldirilishi mumkin (object position da).</p><div class="example-box"><div class="en">The book (that) I read was great.</div><div class="uz">"That" tushirilishi mumkin — u object.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Ular "relative adverb" deb ataladi:</strong></p><div class="formula">WHERE = "in which" / "at which" (joy)<br>WHEN = "at which" / "on which" (vaqt)<br>WHY = "for which" (sabab)</div><div class="example-box"><div class="en">The year when I graduated = The year in which I graduated<br>The place where I study = The place at which I study</div></div><div class="warn-box">⚠️ ADASHMASLIK — WHERE vs WHICH:<br>"The house where I live" ✅ (where = joy)<br>"The house which I bought" ✅ (which = narsa, object)<br>"The house where I bought" ❌ (buy = fe\'l, joy kerak emas!)<br><br>⚠️ WHEN vs THAT:<br>"The day when she left" ✅<br>"The day that she left" ✅ (that ham mumkin)<br>"The day she left" ✅ (tushirilishi ham mumkin)</div><p><strong>📚 Qayerdan kelgan?</strong> Bu relative adverblar Old English "hwær" (where), "hwonne" (when) dan kelib chiqqan. Preposition + which = ularning rasmiy shakli.</p>'}
+],
+tests:[
+{q:'This is the park _____ we used to play.',opts:['where','when','why','which'],ans:0,exp:'Joy uchun "where".'},
+{q:'I remember the summer _____ we went to Spain.',opts:['when','where','why','which'],ans:0,exp:'Vaqt uchun "when".'},
+{q:'Tell me the reason _____ you are late.',opts:['why','when','where','which'],ans:0,exp:'Sabab uchun "why".'},
+{q:'The restaurant _____ we ate was expensive.',opts:['where','when','why','that'],ans:0,exp:'"Restaurant" — joy → "where".'},
+{q:'Do you know the time _____ the train arrives?',opts:['when','where','why','whose'],ans:0,exp:'"Time" — vaqt → "when".'},
+{q:'That\'s the house _____ Shakespeare was born.',opts:['where','when','why','which'],ans:0,exp:'"House" — joy → "where".'},
+{q:'I don\'t understand the reason _____ she cried.',opts:['why','when','where','who'],ans:0,exp:'"Reason" — sabab → "why".'},
+{q:'The year _____ I graduated was 2020.',opts:['when','where','why','that'],ans:0,exp:'"Year" — vaqt → "when".'},
+{q:'I\'ll never forget the moment _____ I heard the news.',opts:['where','that if','whose','when'],ans:3,exp:'"Moment" = vaqt → "when". "That" ham mumkin, lekin "when" to\'g\'riroq.'},
+{q:'Is there somewhere _____ I can charge my phone?',opts:['when','why','whose','where'],ans:3,exp:'"Somewhere" = joy → "where". Savol gapda ham ishlatiladi!'},
+{q:'The office _____ she works has 200 employees.',opts:['when','why','which','where'],ans:3,exp:'"Office" — joy → "where". "Which" ham mumkin agar: "the office which she works in".'},
+{q:'That\'s the main reason _____ I quit the job.',opts:['when','where','which','why'],ans:3,exp:'"Reason" + "why" — sabab. "Which" ishlatilsa "for which" kerak bo\'ladi.'}
+]},
+{id:'l5',num:'05',title:'Adverb',desc:'Ravishlar — hosil qilish, turlari va ularni to\'g\'ri ishlatish.',
+theory:[
+{h:'Adverb (Ravish) nima?',body:'<p>Ravishlar fe\'l, sifat yoki boshqa ravishni ta\'riflaydi. Ko\'pchilik ravishlar sifatga <strong>-ly</strong> qo\'shimchasi qo\'shib hosil qilinadi.</p><div class="formula">quick → quickly | slow → slowly | careful → carefully</div>'},
+{h:'Ravish turlari',body:'<ul><li><strong>Tarz:</strong> slowly, carefully, well</li><li><strong>Vaqt:</strong> now, yesterday, soon, already</li><li><strong>Joy:</strong> here, there, everywhere</li><li><strong>Daraja:</strong> very, quite, extremely, too</li><li><strong>Chastota:</strong> always, never, often, sometimes</li></ul>'},
+{h:'Chastota ravishlarining tartibi',body:'<div class="formula">Subject + always/usually/often/sometimes/rarely/never + main verb<br>Subject + be + always/usually...</div><div class="example-box"><div class="en">She always wakes up early. ✅<br>She is always late. ✅</div></div>'},
+{h:'Good/well farqi',body:'<div class="example-box"><div class="en">She is a good singer. (sifat — singer ni ta\'riflaydi)<br>She sings well. (ravish — sings ni ta\'riflaydi)</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Asosiy qoida:</strong></p><div class="formula">Fe\'lni ta\'riflash → RAVISH (slowly, carefully)<br>Otni ta\'riflash → SIFAT (slow, careful)</div><div class="warn-box">⚠️ ENG KO\'P ADASHILADIGAN JUFTLAR:<br><br>GOOD (sifat) vs WELL (ravish):<br>"She is a good cook." ✅ (cook = ot)<br>"She cooks well." ✅ (cooks = fe\'l)<br>"I feel good." ✅ (good = sifat, "feel" linking verb)<br><br>HARD (ravish) vs HARDLY (deyarli emas):<br>"He works hard." ✅ (ko\'p ishlaydi)<br>"He hardly works." ✅ (deyarli ishlamaydi) — butunlay boshqa ma\'no!<br><br>LATE (ravish) vs LATELY (yaqinda):<br>"She came late." ✅<br>"Have you seen her lately?" ✅ (yaqinda)</div><p><strong>📚 Qayerdan kelgan?</strong> "-ly" qo\'shimchasi Old English "–lice" dan kelgan, ya\'ni "shaklida/tarzida". Masalan "quickly" = "quick shaklida".</p>'}
+],
+tests:[
+{q:'She speaks English _____.',opts:['fluently','fluent','fluence','fluenting'],ans:0,exp:'"Speaks" fe\'l → ravish kerak: "fluently".'},
+{q:'He drives very _____.',opts:['carefully','careful','care','cares'],ans:0,exp:'"Drives" fe\'l → ravish: "carefully".'},
+{q:'I _____ eat fast food.',opts:['never','ever','always','sometime'],ans:0,exp:'"Never" chastota ravishi.'},
+{q:'She is a _____ dancer.',opts:['good','well','goodly','nicely'],ans:0,exp:'"Dancer" ot → sifat kerak: "good".'},
+{q:'He _____ comes late.',opts:['often','oftenness','oftenate','more often'],ans:0,exp:'"Often" chastota ravishi.'},
+{q:'The test was _____ difficult.',opts:['extremely','extreme','extremeish','extremed'],ans:0,exp:'"Extremely" sifatni kuchaytiruvchi ravish.'},
+{q:'She dances _____.',opts:['beautifully','beautiful','beautify','beautifulness'],ans:0,exp:'"Beautifully" ravish, "dances" fe\'lini ta\'riflaydi.'},
+{q:'I _____ get up at 7 AM.',opts:['usually','usual','usualness','usualish'],ans:0,exp:'"Usually" chastota ravishi.'},
+{q:'This soup tastes _____.',opts:['well','nicely','wonderfully','good'],ans:3,exp:'"Taste" linking verb → sifat kerak: "good". "Well" = yaxshi his qilmoq (sog\'liq). "Tastes good" ✅'},
+{q:'He _____ finishes his work — he\'s always late.',opts:['hard ever','never ever','ever hardly','hardly ever'],ans:3,exp:'"Hardly ever" = deyarli hech qachon. "Hard" (ko\'p) vs "Hardly" (deyarli emas) — boshqa ma\'no!'},
+{q:'She looked at me _____.',opts:['angry','anger','angriness','angrily'],ans:3,exp:'"Looked at" harakatni ifodalaydi → ravish kerak: "angrily". "Angry" sifat.'},
+{q:'I\'m working as _____ as I can.',opts:['hardly','hardness','hard','harder'],ans:2,exp:'"Hard" ravish sifatida ishlatiladi. "Hardly" = deyarli emas — tamoman boshqa ma\'no!'}
+]},
+{id:'l6',num:'06',title:'Modal Verbs 1',desc:'Can, could, may, might — imkoniyat va ruxsat.',
+theory:[
+{h:'Modal Verbs haqida',body:'<p>Modal fe\'llar imkoniyat, ruxsat, majburiyat, ehtimol ma\'nolarini ifodalaydi.</p><div class="formula">Subject + modal + base verb (to\'siz infinitiv)</div>'},
+{h:'CAN — imkoniyat / ruxsat (hozirgi)',body:'<div class="example-box"><div class="en">I can swim. (imkoniyat)<br>Can I use your phone? (ruxsat — norasmiy)</div></div>'},
+{h:'COULD — imkoniyat (o\'tgan) / iltimos',body:'<div class="example-box"><div class="en">She could run fast when she was young. (o\'tgan)<br>Could you help me? (iltimos)</div></div>'},
+{h:'MAY / MIGHT — ehtimollik',body:'<div class="example-box"><div class="en">It may rain today. (~50% ehtimol)<br>She might come late. (~30% ehtimol)</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Ehtimol darajasi:</strong></p><div class="formula">MUST be → 95% ishonch (xulosa)<br>SHOULD be → 80% kutilgan<br>MAY be → 50% ehtimol<br>MIGHT/COULD be → 30% ehtimol</div><div class="warn-box">⚠️ CAN vs MAY — ruxsat so\'rash:<br>"Can I go?" ✅ norasmiy (bolalar)<br>"May I go?" ✅ rasmiy (katta odamlar)<br>Maktabda o\'qituvchi: "You CAN, but you MAY not!" — ya\'ni jismonan qila olasiz, lekin ruxsat bermayman 😄<br><br>⚠️ O\'TGAN EHTIMOL — might have + PP:<br>"She might have left already." = u allaqachon ketgan bo\'lishi mumkin<br>Bu VERY tricky — kelajak "might leave" bilan aralashmaslik!</div><p><strong>📚 Qayerdan kelgan?</strong> "Can" Old English "cunnan" (bilmoq/qila olmoq) dan. "May" Old English "magan" (kuchga ega bo\'lmoq) dan. Ular "strong verbs" bo\'lgan.</p>'}
+],
+tests:[
+{q:'She _____ speak three languages.',opts:['can','must','should','shall'],ans:0,exp:'"Can" imkoniyat.'},
+{q:'_____ I open the window?',opts:['May','Must','Should','Shall'],ans:0,exp:'"May" rasmiy ruxsat.'},
+{q:'When I was young, I _____ climb trees.',opts:['could','can','may','might'],ans:0,exp:'"Could" o\'tgan imkoniyat.'},
+{q:'It _____ snow tomorrow.',opts:['might','must','should','can'],ans:0,exp:'"Might" kuchsiz ehtimol.'},
+{q:'_____ you carry this for me?',opts:['Could','Must','Shall','Will'],ans:0,exp:'"Could" iltimos.'},
+{q:'He _____ be at home. I saw his car outside.',opts:['may','should','might','can'],ans:0,exp:'"May" mantiqiy ehtimol.'},
+{q:'Children _____ play games all day.',opts:['can','must','ought to','need'],ans:0,exp:'"Can" imkoniyat/ruxsat.'},
+{q:'I\'m not sure, but she _____ know the answer.',opts:['might','must','shall','would'],ans:0,exp:'"Might" ishonchsiz ehtimol.'},
+{q:'She\'s not answering. She _____ be asleep already.',opts:['should','may','will','shall'],ans:1,exp:'"May be" ehtimol (50%). "Must be" esa 95% ishonch bo\'lardi.'},
+{q:'_____ I use the bathroom, please? (very formal)',opts:['Can','Could','Should','May'],ans:3,exp:'"May I" — eng rasmiy va xushmuomala ruxsat. "Can" — norasmiy, "Could" — o\'rtacha.'},
+{q:'She _____ have taken the wrong bus — she\'s an hour late.',opts:['should','will','shall','might'],ans:3,exp:'"Might have + PP" — o\'tgan haqidagi taxmin/ehtimol.'},
+{q:'You _____ park here — it\'s a no-parking zone.',opts:['mustn\'t','may not','couldn\'t','can\'t'],ans:3,exp:'"Can\'t" imkonsizlik/taqiq (hozirgi holat). "Mustn\'t" ham mumkin, lekin "can\'t park" ko\'proq ishlatiladi.'}
+]},
+{id:'l7',num:'07',title:'Modal Verbs 2',desc:'Must, have to, should, ought to — majburiyat va maslahat.',
+theory:[
+{h:'MUST — ichki majburiyat / kuchli tavsiya',body:'<div class="example-box"><div class="en">You must stop smoking. (tavsiya)<br>I must finish this today. (o\'z ichki majburiyati)</div></div>'},
+{h:'HAVE TO — tashqi majburiyat (qoida)',body:'<div class="example-box"><div class="en">You have to wear a seatbelt. (qoida)<br>She has to work on weekends. (vaziyat)</div></div>'},
+{h:'SHOULD / OUGHT TO — maslahat',body:'<div class="example-box"><div class="en">You should drink more water.<br>He ought to apologize.</div></div>'},
+{h:"MUSTN'T vs DON'T HAVE TO",body:'<div class="table-wrap"><table><tr><th>Shakl</th><th>Ma\'no</th></tr><tr><td>mustn\'t</td><td>TAQIQLANGAN (qilma!)</td></tr><tr><td>don\'t have to</td><td>Shart emas (lekin mumkin)</td></tr></table></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Farqni eslab qolish:</strong></p><div class="formula">MUST = "ichimdan kelyapti" (o\'z qarorim)<br>HAVE TO = "tashqaridan majbur" (qoida/vaziyat)</div><div class="example-box"><div class="en">I must call mum. (o\'zim xohlayman, his qilaman)<br>I have to call mum. (u aytdi, shart qildi)</div></div><div class="warn-box">⚠️ ENG KO\'P ADASHILADIGAN JOY:<br><br>MUSTN\'T = TAQIQLANGAN (qilma!)<br>DON\'T HAVE TO = SHART EMAS (qilmasang ham bo\'ladi)<br><br>"You mustn\'t eat here." = Bu yerda yemash TAQIQLANGAN!<br>"You don\'t have to eat here." = Bu yerda yeyishingiz SHART EMAS.<br><br>⚠️ SHOULD HAVE + PP = o\'tgan xato/o\'tkazib yuborilgan:<br>"You should have called me." = Qo\'ng\'iroq qilishingiz kerak edi (qilmadingiz)</div><p><strong>📚 Qayerdan kelgan?</strong> "Must" Old English "motan" (ruxsat/majburiyat) dan. "Should" Old English "sculan" dan. "Have to" esa grammatik tuzilma sifatida XVII asrda keng tarqalgan.</p>'}
+],
+tests:[
+{q:'You _____ wear a uniform at this school.',opts:['must','can','might','could'],ans:0,exp:'"Must" maktab qoidasi.'},
+{q:'You _____ smoke here! It\'s forbidden.',opts:["mustn't",'don\'t have to','shouldn\'t need','needn\'t'],ans:0,exp:'"Mustn\'t" taqiqlangan.'},
+{q:'It\'s Sunday. I _____ go to work.',opts:["don't have to",'mustn\'t','can\'t','shouldn\'t'],ans:0,exp:'"Don\'t have to" majburiy emas.'},
+{q:'You _____ see a doctor. You look terrible.',opts:['should','must to','can','may'],ans:0,exp:'"Should" maslahat.'},
+{q:'She _____ finish the report by Monday.',opts:['has to','have to','should to','must to'],ans:0,exp:'"Has to" She + tashqi majburiyat.'},
+{q:'Children _____ play near the road.',opts:["mustn't",'don\'t have to','needn\'t','may not'],ans:0,exp:'"Mustn\'t" xavfli — taqiqlangan.'},
+{q:'You _____ take an umbrella, it\'s sunny.',opts:["don't have to",'mustn\'t','can\'t','shouldn\'t'],ans:0,exp:'"Don\'t have to" shart emas.'},
+{q:'I _____ call her. It\'s urgent.',opts:['must','should','ought','need'],ans:0,exp:'"Must" shoshilinch.'},
+{q:'You _____ have told me earlier — now it\'s too late!',opts:['must','would','could','should'],ans:3,exp:'"Should have + PP" = o\'tgan afsus. "Aytishingiz kerak edi" (aytmadingiz).'},
+{q:'She _____ take the exam again — she got 98%!',opts:["mustn't",'can\'t','shouldn\'t',"doesn't have to"],ans:3,exp:'"Doesn\'t have to" = shart emas. "Mustn\'t" esa "taqiqlangan" ma\'nosini beradi — bu noto\'g\'ri!'},
+{q:'Students _____ bring their student ID to the exam hall.',opts:['should','might','can','must'],ans:3,exp:'"Must" rasmiy qoida/talab. "Should" faqat maslahat bo\'lardi.'},
+{q:'The sign says you _____ use your phone in here.',opts:['don\'t have to','shouldn\'t','needn\'t',"mustn't"],ans:3,exp:'"Mustn\'t" — rasmiy taqiq (sign/qoida). "Shouldn\'t" faqat maslahat.'}
+]},
+{id:'l8',num:'08',title:'Modal Verbs 3',desc:'Will, would, shall — kelajak va xushmuomalalik.',
+theory:[
+{h:'WILL — kelajak, qaror, va\'da',body:'<div class="example-box"><div class="en">I will call you tomorrow. (va\'da)<br>It will rain soon. (bashorat)</div></div>'},
+{h:'WOULD — xushmuomalalik, shart, o\'tgan odat',body:'<div class="example-box"><div class="en">Would you like some tea? (xushmuomala taklif)<br>When I was a child, I would play outside every day. (o\'tgan odat)</div></div>'},
+{h:'SHALL — taklif / rasmiy kelajak',body:'<div class="example-box"><div class="en">Shall we go for a walk? (taklif — we bilan)<br>Shall I open the door? (taklif — I bilan)</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 WOULD ning 3 vazifasi:</strong></p><div class="formula">1) Xushmuomalalik: "Would you like...?"<br>2) O\'tgan odat: "I would play..." (= used to)<br>3) Shart natijasi: "I would go if..." (Type 2)</div><div class="warn-box">⚠️ WOULD LIKE vs WANT:<br>"I want coffee." = norasmiy<br>"I would like coffee." = xushmuomala (restoranda)<br>"Would you like...?" = "Do you want...?" ning xushmuomala shakli<br><br>⚠️ WOULD vs USED TO (o\'tgan odat):<br>"I would play football." ✅ (faqat odatiy harakat)<br>"I used to live there." ✅ (holat ham, harakat ham)<br>"I would live there." ❌ (holat "would" bilan bo\'lmaydi!)<br><br>⚠️ WOULD RATHER:<br>"I\'d rather have tea." = Choy ichsam bo\'lardi (afzal ko\'raman)</div><p><strong>📚 Qayerdan kelgan?</strong> "Will" Old English "willan" (xohlamoq) dan. "Would" uning o\'tgan zamoni. Vaqt o\'tishi bilan xohishdan kelajak va xushmuomalalikka aylangan.</p>'}
+],
+tests:[
+{q:'I promise I _____ be there on time.',opts:['will','would','shall','should'],ans:0,exp:'"Will" va\'da.'},
+{q:'_____ you like more coffee?',opts:['Would','Will','Shall','Should'],ans:0,exp:'"Would you like" xushmuomala taklif.'},
+{q:'_____ we start the meeting?',opts:['Shall','Will','Would','Should'],ans:0,exp:'"Shall we" taklif/so\'roq.'},
+{q:'When I was a student, I _____ study late at night.',opts:['would','will','shall','should'],ans:0,exp:'"Would" o\'tgan odatiy harakat.'},
+{q:'Don\'t worry, I _____ help you.',opts:['will','would','shall','can'],ans:0,exp:'"Will" qaror va va\'da.'},
+{q:'_____ you mind closing the door?',opts:['Would','Will','Shall','Could'],ans:0,exp:'"Would you mind" eng xushmuomala so\'rov.'},
+{q:'I think it _____ be a great party.',opts:['will','shall','would','must'],ans:0,exp:'"Will" bashorat.'},
+{q:'In the old days, people _____ write letters by hand.',opts:['would','will','shall','must'],ans:0,exp:'"Would" o\'tgan odatiy harakat.'},
+{q:'_____ you rather go to the cinema or stay at home?',opts:['Shall','Will','Should','Would'],ans:3,exp:'"Would rather" — afzal ko\'rish ifodasi. "Would" + rather = qaysinisini afzal ko\'rasan?'},
+{q:'I used to live in Tashkent, and I _____ visit the old town every weekend.',opts:['will','shall','must','would'],ans:3,exp:'"Would" o\'tgan odatiy harakat — "used to" bilan sinonim, faqat harakatlar uchun.'},
+{q:'_____ I carry that heavy bag for you?',opts:['Will','Shall','Would','Should'],ans:1,exp:'"Shall I" = "I" bilan taklif. "Shall we" = birgalikda taklif. "Will I" = bu noto\'g\'ri!'},
+{q:'He said he _____ come, but he never showed up.',opts:['will','shall','should','would'],ans:3,exp:'Indirect speech: "will" → "would". U "kelaman" dedi = He said he would come.'}
+]},
+{id:'l9',num:'09',title:'When/Where/Whoever/Whenever',desc:'Vaqt, joy va umumlashtiruvchi ergash gaplar.',
+theory:[
+{h:'When — qachon (aniq vaqt)',body:'<div class="example-box"><div class="en">Call me when you arrive.</div><div class="uz">Kelganingizda qo\'ng\'iroq qiling.</div></div><p><em>⚠️ Kelajakda "when" bilan WILL ishlatilmaydi — Present Simple!</em></p>'},
+{h:'Where — qayerda/qayerga',body:'<div class="example-box"><div class="en">I\'ll go where you go.</div><div class="uz">Siz qayerga borsangiz, men ham boraman.</div></div>'},
+{h:'Whoever / Whatever / Whenever / Wherever / However',body:'<ul><li><strong>Whoever</strong> = kim bo\'lsa ham</li><li><strong>Whatever</strong> = nima bo\'lsa ham</li><li><strong>Whenever</strong> = qachon bo\'lsa ham</li><li><strong>Wherever</strong> = qayerda bo\'lsa ham</li><li><strong>However</strong> = qanday/qanchalik bo\'lsa ham</li></ul>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 EVER = "bo\'lsa ham" qo\'shimchasi:</strong></p><div class="formula">when + ever = qachon bo\'lsa ham<br>where + ever = qayerda bo\'lsa ham<br>who + ever = kim bo\'lsa ham<br>what + ever = nima bo\'lsa ham<br>how + ever = qanday bo\'lsa ham</div><div class="warn-box">⚠️ WHEN vs WHENEVER:<br>"Call me when you arrive." = Kelgan vaqtingizda (aniq vaqt)<br>"Call me whenever you need help." = Qachon kerak bo\'lsa ham (aniq emas)<br><br>⚠️ KELAJAKDA WILL EMAS:<br>"When I ARRIVE tomorrow..." ✅ (Present Simple)<br>"When I WILL ARRIVE..." ❌<br><br>⚠️ HOWEVER + adjective/adverb:<br>"However hard he tries..." = Qanchalik urinmasin<br>"However" = "but" bilan ADASHMASLIK! "However" = qanday bo\'lsa ham / lekin</div><p><strong>📚 Qayerdan kelgan?</strong> "Ever" Old English "æfre" (har doim/hech qachon) dan. "-ever" qo\'shimchasi XIV asrdan boshlab "umumlashtiruvchi" ma\'no kasb etgan.</p>'}
+],
+tests:[
+{q:'Call me _____ you need help.',opts:['whenever','whoever','whatever','however'],ans:0,exp:'"Whenever" qachon bo\'lsa ham.'},
+{q:'I\'ll support _____ you decide.',opts:['whatever','whoever','whenever','however'],ans:0,exp:'"Whatever" nima qaror qilsang ham.'},
+{q:'_____ comes first will get a prize.',opts:['Whoever','Whatever','Whenever','However'],ans:0,exp:'"Whoever" kim kelsa ham.'},
+{q:'I\'ll be there _____ you are ready.',opts:['when','where','whoever','whatever'],ans:0,exp:'"When" qachon.'},
+{q:'She always smiles _____ she sees him.',opts:['whenever','wherever','whoever','however'],ans:0,exp:'"Whenever" har safar.'},
+{q:'We will go _____ you want.',opts:['wherever','whenever','whoever','however'],ans:0,exp:'"Wherever" qayerga bo\'lsa ham.'},
+{q:'_____ hard you try, you can\'t lift it.',opts:['However','Whatever','Whoever','Whenever'],ans:0,exp:'"However hard" qanchalik qiyin bo\'lmasin.'},
+{q:'_____ you finish, come and see me.',opts:['When','Where','Who','Whose'],ans:0,exp:'"When" qachon tugatasan.'},
+{q:'I\'ll be happy _____ you choose to go.',opts:['wherever','whenever','however','whoever'],ans:0,exp:'"Wherever" qayerga ketishni tanlamasang ham.'},
+{q:'_____ much money he earns, he\'s never satisfied.',opts:['Whenever','Wherever','Whoever','However'],ans:3,exp:'"However much" = qancha ko\'p bo\'lsa ham. "Whatever" narsalar uchun, "however" daraja/miqdor uchun.'},
+{q:'She helps _____ needs her advice.',opts:['whatever','whenever','wherever','whoever'],ans:3,exp:'"Whoever" = kim bo\'lsa ham (odam uchun). "Whatever" narsalar/harakatlar uchun.'},
+{q:'_____ I travel, I always miss home.',opts:['Whenever','However','Whoever','Whatever'],ans:0,exp:'"Whenever" = qachon bo\'lsa ham (sayohat qilganda).'}
+]},
+{id:'l10',num:'10',title:'Used to / To be used to',desc:'O\'tgan odatlar va hozirgi odatga ko\'nikish.',
+theory:[
+{h:'USED TO — o\'tgan odatiy harakat',body:'<p>O\'tmishda odatiy bo\'lib, hozir yo\'q narsalar.</p><div class="formula">Subject + used to + base verb</div><div class="example-box"><div class="en">I used to play football every day. (endi o\'ynamayman)</div></div>'},
+{h:'BE USED TO — odatga ko\'nikish (hozir)',body:'<div class="formula">Subject + am/is/are + used to + noun/-ing</div><div class="example-box"><div class="en">She is used to working nights. (ko\'nikib qolgan)</div></div>'},
+{h:'GET USED TO — ko\'nikish jarayoni',body:'<div class="formula">Subject + get/got + used to + noun/-ing</div><div class="example-box"><div class="en">I\'m getting used to the cold weather.</div></div>'},
+{h:'Farq jadvali',body:'<div class="table-wrap"><table><tr><th>Shakl</th><th>Ma\'no</th><th>Misol</th></tr><tr><td>used to + inf</td><td>o\'tgan odat</td><td>I used to smoke.</td></tr><tr><td>be used to + -ing</td><td>ko\'nikib qolgan</td><td>I am used to smoking.</td></tr><tr><td>get used to + -ing</td><td>ko\'nikish jarayoni</td><td>I\'m getting used to it.</td></tr></table></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 3 ta "used to" ni farqlash:</strong></p><div class="formula">"used to PLAY" → o\'ynardim (endi o\'ynamayman)<br>"am used to PLAYING" → o\'ynashga ko\'nishganman<br>"getting used to PLAYING" → o\'ynashga ko\'nikib ketmoqdaman</div><div class="warn-box">⚠️ ENG KO\'P UCHRAYDIGAN XATO:<br>"I am used to WORK" ❌<br>"I am used to WORKING" ✅ (be used to + -ing!)<br><br>⚠️ SO\'ROQ VA SALBIY SHAKLLAR:<br>"Did you USE TO...?" (use to — so\'roqda "d" tushadi)<br>"Did you USED TO...?" ❌<br>"I didn\'t USE TO..." ✅<br>"I didn\'t USED TO..." ❌<br><br>⚠️ WOULD bilan ADASHMASLIK:<br>"I used to live there." ✅ (holat yoki harakat)<br>"I would live there." ❌ (holat uchun "would" ishlatilmaydi)</div><p><strong>📚 Qayerdan kelgan?</strong> "Used to" aslida "use" fe\'lining o\'tgan zamoni. "Be used to" esa "be accustomed to" ning qisqacha shakli — XIX asrda mustahkamlangan.</p>'}
+],
+tests:[
+{q:'She _____ live in Paris, but now she\'s in London.',opts:['used to','is used to','gets used to','use to'],ans:0,exp:'"Used to" o\'tgan odatiy harakat.'},
+{q:'I am _____ getting up early.',opts:['used to','use to','used','get used to'],ans:0,exp:'"Am used to + -ing form".'},
+{q:'They _____ the new schedule eventually.',opts:['will get used to','use to','used to','are using'],ans:0,exp:'"Get used to" ko\'nikish jarayoni.'},
+{q:'He _____ play the piano as a child.',opts:['used to','is used to','gets used to','use to'],ans:0,exp:'"Used to" bolaligida.'},
+{q:'She is _____ living alone.',opts:['used to','use to','get used to','used'],ans:0,exp:'"Is used to + -ing".'},
+{q:'I _____ eat spicy food, but now I love it.',opts:["didn't use to",'used to not','not used to','don\'t used to'],ans:0,exp:'"Didn\'t use to" salbiy shakl.'},
+{q:'Are you _____ the new system yet?',opts:['used to','use to','get used to','using to'],ans:0,exp:'"Are you used to" ko\'nikish.'},
+{q:'My grandfather _____ walk to school every day.',opts:['used to','is used to','would use','getting used'],ans:0,exp:'"Used to" o\'tgan odat.'},
+{q:'_____ you use to go to that school when you were young?',opts:['Were','Have','Are','Did'],ans:3,exp:'"Did you use to...?" — so\'roq shakli. "Used" emas "use" (did bor)!'},
+{q:'I can\'t _____ waking up at 5 AM — it\'s too early!',opts:['used to','use to','be used to','get used to'],ans:3,exp:'"Can\'t get used to + -ing" = ko\'nikib bo\'lmayapman.'},
+{q:'Moving to a new country means _____ a completely new culture.',opts:['used to','use to','to used to','getting used to'],ans:3,exp:'"Means + -ing" → "getting used to + -ing". Ko\'nikish jarayoni.'},
+{q:'She _____ be shy, but now she\'s very confident.',opts:['is used to','gets used to','was used to','used to'],ans:3,exp:'"Used to be" — o\'tmishda shunday edi (endi emas). Holat uchun "used to" ishlatiladi, "would" emas!'}
+]},
+{id:'l11',num:'11',title:'Passive Voice 1',desc:'Majhul nisbat — Present va Past Passive.',
+theory:[
+{h:'Passive Voice nima?',body:'<p>Majhul nisbatda ob\'ekt muhim, harakat qiluvchi (agent) ikkinchi o\'rinda.</p><div class="formula">Object + be + Past Participle (+ by agent)</div>'},
+{h:'Present Simple Passive',body:'<div class="formula">am/is/are + Past Participle</div><div class="example-box"><div class="en">Active: People speak English everywhere.<br>Passive: English is spoken everywhere.</div></div>'},
+{h:'Past Simple Passive',body:'<div class="formula">was/were + Past Participle</div><div class="example-box"><div class="en">Active: They built this bridge in 1990.<br>Passive: This bridge was built in 1990.</div></div>'},
+{h:'By + agent',body:'<p>"By" kim tomonidan qilinganini bildiradi. Muhim bo\'lmasa tushiriladi.</p><div class="example-box"><div class="en">The letter was written by Shakespeare.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Qaror qilish usuli:</strong></p><div class="formula">Kim qildi? Muhim → AKTIV<br>Nima bo\'ldi? Muhim → PASSIVE</div><div class="example-box"><div class="en">🍕 "Ali made the pizza." (Ali muhim — AKTIV)<br>🍕 "The pizza was made yesterday." (qachon muhim — PASSIVE)</div></div><div class="warn-box">⚠️ BE ning shakli ZAMON ko\'rsatadi:<br>is/are + PP → Present Simple Passive<br>was/were + PP → Past Simple Passive<br>is/are being + PP → Present Continuous Passive<br>has/have been + PP → Present Perfect Passive<br><br>⚠️ SUBJECT bilan MOSLIK:<br>"The window IS broken." (singular)<br>"The windows ARE broken." (plural)<br>"It WAS cleaned." / "They WERE cleaned."</div><p><strong>📚 Qayerdan kelgan?</strong> Passive voice Lotin grammatikasidan (vox passiva) inglizchaga o\'tgan. Ilmiy va rasmiy hujjatlarda juda keng qo\'llaniladi.</p>'}
+],
+tests:[
+{q:'English _____ all over the world.',opts:['is spoken','speaks','spoken','is speaking'],ans:0,exp:'Present Simple Passive: is + spoken.'},
+{q:'This building _____ in 1850.',opts:['was built','built','is built','build'],ans:0,exp:'Past Simple Passive: was + built.'},
+{q:'The package _____ yesterday.',opts:['was delivered','delivered','is delivered','has deliver'],ans:0,exp:'Past Passive: was + delivered.'},
+{q:'The windows _____ every week.',opts:['are cleaned','clean','cleaned','is cleaned'],ans:0,exp:'"Windows" plural → "are".'},
+{q:'A new hospital _____ near here.',opts:['is being built','builds','has build','build'],ans:0,exp:'Present Continuous Passive: is being built.'},
+{q:'The letter _____ by the president.',opts:['was signed','signed','is sign','has signed'],ans:0,exp:'Past Passive + by.'},
+{q:'Cheese _____ from milk.',opts:['is made','makes','made','is making'],ans:0,exp:'Present Passive: is made.'},
+{q:'The thief _____ by the police.',opts:['was caught','caught','is catching','catch'],ans:0,exp:'Past Passive: was caught.'},
+{q:'These pyramids _____ over 4,000 years ago.',opts:['built','are built','have been built','were built'],ans:3,exp:'"4,000 years ago" → o\'tgan aniq vaqt → Past Simple Passive: "were built". "Have been" emas!'},
+{q:'The rules _____ clearly on the board for everyone to see.',opts:['wrote','have written','write','are written'],ans:3,exp:'Hozirgi holat (hozir ham o\'qish mumkin) → Present Simple Passive: "are written".'},
+{q:'The suspect _____ and taken to the police station.',opts:['arrested','has arrested','is arresting','was arrested'],ans:3,exp:'O\'tgan event sequencida → Past Passive: "was arrested". Ketma-ket voqealar.'},
+{q:'A lot of money _____ on advertising last year.',opts:['spent','is spent','has been spent','was spent'],ans:3,exp:'"Last year" → Past Simple Passive: "was spent". "Has been spent" esa "recently" bilan ishlatilardi.'}
+]},
+{id:'l12',num:'12',title:'Passive Voice 2',desc:'Future Passive, Perfect Passive va modal Passive.',
+theory:[
+{h:'Future Passive',body:'<div class="formula">will be + Past Participle</div><div class="example-box"><div class="en">The project will be completed next month.</div></div>'},
+{h:'Present Perfect Passive',body:'<div class="formula">has/have been + Past Participle</div><div class="example-box"><div class="en">The report has been sent to the manager.</div></div>'},
+{h:'Modal + Passive',body:'<div class="formula">modal + be + Past Participle</div><div class="example-box"><div class="en">This problem can be solved easily.<br>The work must be finished by Friday.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Formula bir xil — faqat "be" shakli o\'zgaradi:</strong></p><div class="formula">will + BE + PP → kelajak<br>has/have + BEEN + PP → hozirgi perfect<br>had + BEEN + PP → o\'tgan perfect<br>modal + BE + PP → modal passive</div><div class="warn-box">⚠️ ENG KO\'P ADASHILADIGAN JOY:<br><br>FUTURE: "will be + PP"<br>"It will be announced." ✅<br>"It will announced." ❌ (be unutildi!)<br><br>PERFECT: "has BEEN + PP" (not "has + PP")<br>"It has been sent." ✅<br>"It has sent." ❌<br><br>MODAL PASSIVE: "modal + BE + PP"<br>"It must BE cleaned." ✅<br>"It must cleaned." ❌<br>"It must to be cleaned." ❌ (to kerak emas!)<br><br>⚠️ HAD BEEN (Past Perfect Passive) vs WAS:<br>"By the time we arrived, the food had been eaten." (ikkinchi voqeadan oldin)<br>"The food was eaten when we arrived." (bir vaqtda)</div><p><strong>📚 Qayerdan kelgan?</strong> Perfect passive "have/be" yordamchi fe\'llarining kombinatsiyasi. Bu shakl XVII–XVIII asrlarda mustahkamlangan va rasmiy ingliz tilida asosiy hisoblanadi.</p>'}
+],
+tests:[
+{q:'The results _____ tomorrow.',opts:['will be announced','will announce','are announced','announced'],ans:0,exp:'Future Passive: will be + announced.'},
+{q:'The package _____ already.',opts:['has been sent','was sent','will be sent','is sending'],ans:0,exp:'Present Perfect Passive: has been + sent.'},
+{q:'This door _____ be painted.',opts:['should','should be','is should','must to'],ans:1,exp:'Modal Passive: should be + painted.'},
+{q:'All tickets _____ sold before the show.',opts:['had been','was','were being','have'],ans:0,exp:'Past Perfect Passive: had been + sold.'},
+{q:'The rules _____ by everybody.',opts:['must be followed','must follow','following','are must'],ans:0,exp:'Modal Passive: must be + followed.'},
+{q:'A new law _____ next year.',opts:['will be introduced','will introduce','introduces','is introducing'],ans:0,exp:'Future Passive.'},
+{q:'The car _____ three times this year.',opts:['has been repaired','repaired','is repairing','were repaired'],ans:0,exp:'Present Perfect Passive.'},
+{q:'The letter _____ by hand.',opts:['was written','wrote','is writing','has write'],ans:0,exp:'Past Passive.'},
+{q:'The system _____ before it can be used by the public.',opts:['must tested','must to be tested','is must tested','must be tested'],ans:3,exp:'"Must be + PP" — modal passive. "Must to" — noto\'g\'ri! Modal + BE + PP.'},
+{q:'The new school _____ by next September, according to the plan.',opts:['will opened','is opening','is opened','will be opened'],ans:3,exp:'"Will be + PP" — Future Passive. "Will opened" — "be" unutilgan, xato!'},
+{q:'The emails _____ to all staff members yesterday morning.',opts:['had been sent','has been sent','was sent','were sent'],ans:3,exp:'"Yesterday" + plural subject → Past Simple Passive: "were sent". "Was" — singular uchun.'},
+{q:'This medicine _____ only with a doctor\'s prescription.',opts:['can buy','is buying','could bought','can be bought'],ans:3,exp:'"Can be bought" — Modal Passive: can + be + PP. "Could bought" — "be" yo\'q, xato!'}
+]},
+{id:'l13',num:'13',title:'Revision',desc:'1-12 darslar bo\'yicha umumiy takrorlash.',
+theory:[
+{h:'Nima o\'rgandingiz?',body:'<ul><li>Have smth done</li><li>Relative clauses (who, which, that, whose, where, when, why)</li><li>Adverbs</li><li>Modal verbs (can, could, may, might, must, have to, should, will, would)</li><li>Used to / be used to</li><li>Passive voice (present, past, future, perfect, modal)</li></ul>'},
+{h:'💡 Sodda tushunish — Umumiy xulosa',body:'<div class="warn-box">⚠️ ENG KO\'P ARALASHTIRILGAN JUFTLAR:<br><br>MUSTN\'T ≠ DON\'T HAVE TO<br>USED TO + inf ≠ BE USED TO + -ing<br>PASSIVE (was built) ≠ HAVE SMT DONE (had it built)<br>WHO (odam) ≠ WHICH (narsa)<br>DEFINING (vergulsiz) ≠ NON-DEFINING (vergul bilan)</div>'}
+],
+tests:[
+{q:'She _____ her hair cut once a month.',opts:['has','have','is','does'],ans:0,exp:'Have smth done: She + has.'},
+{q:'The man _____ called is my father.',opts:['who','which','whose','whom'],ans:0,exp:'"Who" odam, subject.'},
+{q:'You _____ smoke here.',opts:["mustn't",'may not need','don\'t have to','can not'],ans:0,exp:'"Mustn\'t" taqiqlangan.'},
+{q:'English _____ worldwide.',opts:['is spoken','speaks','spoke','speaking'],ans:0,exp:'Present Passive.'},
+{q:'I _____ play basketball when I was young.',opts:['used to','use to','am used to','was used'],ans:0,exp:'"Used to" o\'tgan odat.'},
+{q:'She runs _____.',opts:['quickly','quick','quickness','quicken'],ans:0,exp:'Fe\'lni ta\'riflash ravish: quickly.'},
+{q:'It _____ rain tomorrow.',opts:['might','musts','can to','shall to'],ans:0,exp:'"Might" ehtimol.'},
+{q:'The bridge _____ in 1980.',opts:['was built','is building','built','builds'],ans:0,exp:'Past Passive.'},
+{q:'My sister, _____ is a nurse, works night shifts.',opts:['which','that','whose','who'],ans:3,exp:'Non-defining (vergul) + odam → "who". "That" non-defining\'da MUMKIN EMAS!'},
+{q:'She _____ the new system — she learned it in a week.',opts:['used to','was used to','use to','is used to'],ans:3,exp:'"Is used to" hozirgi ko\'nikish. "Used to" esa o\'tgan odatiy harakat.'},
+{q:'The results _____ to the students next Monday.',opts:['are given','were given','gave','will be given'],ans:3,exp:'"Next Monday" kelajak → Future Passive: "will be given".'},
+{q:'Everything _____ she said made sense.',opts:['who','which','whose','that'],ans:3,exp:'"Everything" dan keyin faqat "that"! "Which" ishlatib bo\'lmaydi.'}
+]},
+{id:'l14',num:'14',title:'Embedded Sentence',desc:'Qo\'shma ergash gaplar — bilvosita savol va gap.',
+theory:[
+{h:'Embedded sentence nima?',body:'<p>Asosiy gap ichiga kiritilgan ergash gap. "I wonder, I know, I don\'t know, Tell me, Can you tell me, I\'m not sure" kabi iboralar bilan ishlatiladi.</p>'},
+{h:'Bilvosita so\'roq',body:'<div class="formula">I wonder + if/whether/wh-word + subject + verb</div><div class="example-box"><div class="en">Direct: "Where does she live?"<br>Embedded: I wonder where she lives.</div><div class="uz">Gap tartibi o\'zgaradi — so\'roq tartibi emas!</div></div>'},
+{h:'If / Whether',body:'<div class="example-box"><div class="en">I don\'t know if he is coming.<br>Tell me whether you agree or not.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Asosiy qoida:</strong></p><div class="formula">So\'roq gap: Where DOES she live? (does + subj + verb)<br>Embedded: I wonder where she LIVES. (subj + verb — oddiy tartib!)</div><div class="warn-box">⚠️ ENG KO\'P UCHRAYDIGAN XATO:<br>"I wonder where does she live." ❌ (so\'roq tartibi qolgan)<br>"I wonder where she lives." ✅<br><br>"Do you know what time is it?" ❌<br>"Do you know what time it is?" ✅<br><br>⚠️ IF vs WHETHER:<br>If = oddiy shart yoki ha/yo\'q savoli<br>Whether = ikki variant bo\'lganda: "whether...or not"<br>"Tell me whether you\'re coming or not." ✅</div><p><strong>📚 Qayerdan kelgan?</strong> Embedded clause Lotin "oratio obliqua" (bilvosita nutq) grammatikasidan inglizchaga o\'tgan. Gap tartibi o\'zgarishi XIV asrdan tartibga solina boshlagan.</p>'}
+],
+tests:[
+{q:'I don\'t know _____ he is married.',opts:['whether','that if','what','does'],ans:0,exp:'"Whether" yoki "if" ha/yo\'q savoli.'},
+{q:'Can you tell me where the station _____?',opts:['is','are','does','be'],ans:0,exp:'Embedded so\'roqda oddiy tartib: where it IS.'},
+{q:'She asked me _____ I had finished.',opts:['if','that','what','who'],ans:0,exp:'"If" ha/yo\'q savoli.'},
+{q:'I wonder _____ he will come.',opts:['whether','that','what','whose'],ans:0,exp:'"Whether" keladi yoki kelmaydi.'},
+{q:'Do you know what time _____ ?',opts:['it is','is it','does it','it does'],ans:0,exp:'Embedded: what time it IS (so\'roq tartibi emas).'},
+{q:'Tell me _____ you are hungry.',opts:['whether','that if','what','how much'],ans:0,exp:'"Whether" ha/yo\'q.'},
+{q:'I\'m not sure _____ she lives.',opts:['where','what where','that','is where'],ans:0,exp:'"Where" joy savoli.'},
+{q:'He asked _____ I could help him.',opts:['if','that if','what','whose'],ans:0,exp:'"If" so\'rov.'},
+{q:'Do you know _____ the next train leaves?',opts:['when does','that when','when is','when'],ans:3,exp:'"When the next train leaves" — embedded, so\'roq tartibi emas! "When does" ❌'},
+{q:'Can you tell me _____ this is the right way?',opts:['that if','if that','what','whether'],ans:3,exp:'"Whether" — ha/yo\'q savoli. "If that" va "that if" — grammatik xato.'},
+{q:'I wonder _____ he said to her.',opts:['that what','what did','who','what'],ans:3,exp:'"What" — nima dedi? Embedded: "what he said" (said, so\'roq tartibi emas "did he say").'},
+{q:'Nobody knows _____ the company will survive.',opts:['that if','if that','whether not','whether'],ans:3,exp:'"Whether" — ikki imkoniyat: omon qoladi yoki qolmaydi. "If" ham mumkin lekin "whether" aniqroq.'}
+]},
+{id:'l15',num:'15',title:'Conditional Type 0/1',desc:'Real va oddiy shartli gaplar.',
+theory:[
+{h:'Type 0 — Har doim rost bo\'lgan shartlar',body:'<div class="formula">If + Present Simple, Present Simple</div><div class="example-box"><div class="en">If you heat water to 100°C, it boils.</div></div>'},
+{h:'Type 1 — Haqiqiy kelajak sharti',body:'<div class="formula">If + Present Simple, will + base verb</div><div class="example-box"><div class="en">If it rains tomorrow, we will stay home.</div></div>'},
+{h:'Unless',body:'<p><strong>Unless</strong> = if not</p><div class="example-box"><div class="en">Unless you study, you won\'t pass. = If you don\'t study, you won\'t pass.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Farqni eslab qolish:</strong></p><div class="formula">Type 0 = Doim rost (ilmiy haqiqat, oddiy mantiq)<br>Type 1 = Kelajakda bo\'lishi mumkin (haqiqiy imkoniyat)</div><div class="warn-box">⚠️ IF CLAUSE DA WILL ISHLATILMAYDI:<br>"If it rains tomorrow, we will stay home." ✅<br>"If it WILL rain tomorrow..." ❌<br><br>⚠️ UNLESS = IF NOT:<br>"Unless she calls, I won\'t go." = If she doesn\'t call, I won\'t go.<br>"Unless" dan keyin salbiy ishlatmang!<br>"Unless she doesn\'t call..." ❌ (ikki salbiy = ijobiy!)<br><br>⚠️ TYPE 0 vs TYPE 1:<br>"If you heat water, it boils." (0 — doim rost)<br>"If you heat water, it will boil." (1 — kelajak — ham mumkin lekin 0 ko\'proq ishlatiladi ilmiy haqiqatlarda)</div><p><strong>📚 Qayerdan kelgan?</strong> Conditional gaplar Old English "gif" (if) so\'zidan. Type 1 shartli gap ingliz tilida eng oddiy va qadimiy shartli shakl.</p>'}
+],
+tests:[
+{q:'If you heat ice, it _____.',opts:['melts','will melt','melted','melt'],ans:0,exp:'Type 0 doim rost: Present Simple.'},
+{q:'If I see her, I _____ her your message.',opts:['will give','give','gave','would give'],ans:0,exp:'Type 1 kelajak: will + give.'},
+{q:'Water boils if you _____ it to 100°C.',opts:['heat','heated','will heat','heating'],ans:0,exp:'Type 0 ikkala qism Present Simple.'},
+{q:'_____ you don\'t hurry, you\'ll miss the bus.',opts:['If','Unless','When','Whether'],ans:0,exp:'"If" shart.'},
+{q:'Unless she _____ now, she will be late.',opts:['leaves','left','will leave','is leaving'],ans:0,exp:'"Unless" + Present Simple.'},
+{q:'If it _____ sunny, we\'ll have a picnic.',opts:['is','was','will be','were'],ans:0,exp:'Type 1 if clause: Present Simple.'},
+{q:'You\'ll feel better if you _____ this medicine.',opts:['take','took','will take','taken'],ans:0,exp:'Type 1 if clause: Present Simple.'},
+{q:'If you mix red and blue, you _____ purple.',opts:['get','will get','got','getting'],ans:0,exp:'Type 0 ilmiy haqiqat.'},
+{q:'If you _____ me earlier, I could have helped you.',opts:['told','tells','will tell','had told'],ans:3,exp:'"Had told" — bu Type 3 (o\'tgan xayoliy). "If you told" Type 2 bo\'lardi. Ehtiyot bo\'ling!'},
+{q:'Plants die if they _____ enough water.',opts:['didn\'t get','won\'t get','don\'t get','wouldn\'t get'],ans:2,exp:'Type 0 — ilmiy haqiqat: "don\'t get" (Present Simple). "Didn\'t get" Type 0 uchun emas.'},
+{q:'Unless you _____ studying, you will fail the exam.',opts:['stopped','will stop','stop','had stopped'],ans:2,exp:'"Unless" + Present Simple → "stop". "Will stop" — if/unless clause da will emas!'},
+{q:'If the weather _____ bad, the match will be cancelled.',opts:['will be','was','were','is'],ans:3,exp:'Type 1 — if clause: Present Simple → "is". "Will be" — if clause da MUMKIN EMAS!'}
+]},
+{id:'l16',num:'16',title:'Conditional Type 2/3',desc:'Xayoliy shartlar — hozirgi va o\'tgan.',
+theory:[
+{h:'Type 2 — Hozirgi/kelajakdagi xayoliy',body:'<div class="formula">If + Past Simple, would + base verb</div><div class="example-box"><div class="en">If I had more money, I would travel the world. (lekin yo\'q)</div></div>'},
+{h:'Type 3 — O\'tgan xayoliy sharti',body:'<div class="formula">If + Past Perfect, would have + Past Participle</div><div class="example-box"><div class="en">If I had studied harder, I would have passed. (lekin o\'qimadim)</div></div>'},
+{h:'Were — rasmiy Type 2',body:'<div class="example-box"><div class="en">If I were you, I would apologize.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Eslab qolish kaliti:</strong></p><div class="formula">Type 2 = Hozir xayol → Past Simple → would<br>Type 3 = O\'tgan xayol → Past Perfect → would have</div><div class="warn-box">⚠️ IF CLAUSE DA "WAS" VS "WERE":<br>"If I were you..." ✅ (rasmiy, to\'g\'ri)<br>"If I was you..." ✅ (norasmiy, ko\'p ishlatiladi)<br>Testlarda ko\'pincha "were" to\'g\'ri javob!<br><br>⚠️ TYPE 2 vs TYPE 3 NATIJA:<br>Type 2: "I would GO" (base verb)<br>Type 3: "I would have GONE" (have + PP)<br><br>⚠️ "SHOULD HAVE" bilan ADASHMASLIK:<br>"You should have called." = kerak edi (maslahat, o\'tgan)<br>"If you had called, I would have answered." = Type 3</div><p><strong>📚 Qayerdan kelgan?</strong> Subjunctive mood (xayoliy mayl) Lotin tilidan inglizchaga o\'tgan. "Were" barcha shaxslar uchun ishlatilishi eski subjunctive ning izlari.</p>'}
+],
+tests:[
+{q:'If I _____ a bird, I would fly away.',opts:['were','was','am','had been'],ans:0,exp:'Type 2: "If + were" rasmiy shakl.'},
+{q:'If she had come earlier, she _____ him.',opts:['would have met','would meet','had met','met'],ans:0,exp:'Type 3: would have + met.'},
+{q:'I _____ you if I knew your number.',opts:['would call','will call','called','would have called'],ans:0,exp:'Type 2: would + call.'},
+{q:'If they _____ harder, they would have won.',opts:['had tried','tried','have tried','would try'],ans:0,exp:'Type 3: If + Past Perfect.'},
+{q:'She _____ rich if she had invested early.',opts:['would have been','would be','had been','was'],ans:0,exp:'Type 3 natija: would have been.'},
+{q:'If I _____ more time, I would learn piano.',opts:['had','have','would have','had had'],ans:0,exp:'Type 2: If + Past Simple.'},
+{q:'If he _____ the truth, she would have forgiven him.',opts:['had told','told','would tell','has told'],ans:0,exp:'Type 3 shart: had told.'},
+{q:'I _____ happier if I lived near the beach.',opts:['would be','will be','am','would have been'],ans:0,exp:'Type 2 natija: would be.'},
+{q:'If I _____ the lottery, I would give money to charity.',opts:['win','had won','will win','won'],ans:3,exp:'Type 2: If + Past Simple → "won". "Had won" = Type 3 bo\'lardi.'},
+{q:'She _____ the job if she had prepared better for the interview.',opts:['would get','will get','got','would have got'],ans:3,exp:'Type 3 natija: "would have got". "Would get" = Type 2 natijasi.'},
+{q:'If he _____ more carefully, the accident wouldn\'t have happened.',opts:['drives','drove','would drive','had driven'],ans:3,exp:'Type 3 shart: If + Past Perfect → "had driven". "Drove" Type 2 bo\'lardi.'},
+{q:'_____ I been there, I would have helped her.',opts:['If','Were','Should','Had'],ans:3,exp:'"Had I been" = "If I had been" ning inversiyasi. Inverted conditional — "if" tushiriladi, "had" oldiniga o\'tadi.'}
+]},
+{id:'l17',num:'17',title:'Conditional (Mixed)',desc:'Aralash shartli gaplar.',
+theory:[
+{h:'Mixed Conditional nima?',body:'<p>Ikki xil vaqtni birlashtiradi: o\'tgan shart + hozirgi natija yoki hozirgi shart + o\'tgan natija.</p>'},
+{h:'O\'tgan shart → Hozirgi natija',body:'<div class="formula">If + Past Perfect, would + base verb (now)</div><div class="example-box"><div class="en">If I had studied medicine, I would be a doctor now.</div></div>'},
+{h:'Hozirgi shart → O\'tgan natija',body:'<div class="formula">If + Past Simple, would have + Past Participle</div><div class="example-box"><div class="en">If I were braver, I would have spoken up then.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Yod qolish usuli:</strong></p><div class="formula">O\'TGAN SHART + HOZIRGI NATIJA:<br>"If I had studied..." (o\'tganida) + "I would be..." (hozir)<br><br>HOZIRGI SHART + O\'TGAN NATIJA:<br>"If I were..." (hozir) + "I would have done..." (o\'sha payt)</div><div class="warn-box">⚠️ TYPE 3 bilan ADASHMASLIK:<br>Type 3: "If I had studied, I would have passed." (ikkisi ham o\'tgan)<br>Mixed: "If I had studied, I would be a doctor NOW." (natija hozir!)<br><br>⚠️ "NOW" yoki "TODAY" — mixed conditional belgisi:<br>"If she had moved here, she would BE my neighbour NOW." ✅ (mixed)<br>Agar "now" bo\'lmasa Type 3 deb o\'ylang!</div><p><strong>📚 Qayerdan kelgan?</strong> Mixed conditional ingliz tilida tabiiy ravishda vujudga kelgan — hayot murakkab, vaqtlar aralashib ketadi. XVII asrdan boshlab grammatikalashgan.</p>'}
+],
+tests:[
+{q:'If I had taken that job, I _____ in London now.',opts:['would be','would have been','am','had been'],ans:0,exp:'Mixed: o\'tgan shart → hozirgi natija: "would be" (not would have been).'},
+{q:'If she _____ lazy, she would have finished yesterday.',opts:["weren't",'isn\'t','hadn\'t been','wasn\'t been'],ans:0,exp:'Mixed: hozirgi shart (she\'s lazy) → "weren\'t".'},
+{q:'If he had learned to drive, he _____ us now.',opts:['could help','could have helped','has helped','helps'],ans:0,exp:'Mixed: o\'tgan shart → hozirgi imkoniyat → "could help".'},
+{q:'If I _____ rich, I would have bought that house years ago.',opts:['were','am','had been','have been'],ans:0,exp:'Mixed: hozirgi shart (men boy emasman) → "were".'},
+{q:'She _____ happier now if she had stayed.',opts:['would be','would have been','was','had been'],ans:0,exp:'Mixed: hozirgi natija → "would be".'},
+{q:'If I had not overslept, I _____ on time now.',opts:['would be','would have been','am','was'],ans:0,exp:'Mixed: hozirgi natija → "would be now".'},
+{q:'If you _____ more responsible, you would have kept the job.',opts:['were','had been','are','have been'],ans:0,exp:'Mixed: hozirgi shart → "were".'},
+{q:'He _____ alive now if he had worn a seatbelt.',opts:['would be','would have been','is','was'],ans:0,exp:'Mixed: hozirgi natija → "would be".'},
+{q:'If she had taken the medicine, she _____ better now.',opts:['would have felt','felt','would feel','had felt'],ans:2,exp:'Mixed: o\'tgan shart + hozirgi natija → "would FEEL" (not would have felt — bu Type 3 natijasi bo\'lardi).'},
+{q:'If I _____ taller, I would have been a basketball player.',opts:['am','had been','have been','were'],ans:3,exp:'Mixed: hozirgi jismoniy holat (qisqaman) + o\'tgan natija → "were". "Had been" Type 3 shart bo\'lardi.'},
+{q:'He can\'t drive, so if he _____ a licence, he could have taken us.',opts:['had','has','would have','had had'],ans:3,exp:'Mixed: hozirgi shart (haydovchilik yo\'q) + o\'tgan natija → "had had" (Past Perfect).'},
+{q:'If they _____ more experienced, they would have won the contract.',opts:['are','were','had been','have been'],ans:2,exp:'Mixed: o\'tgan natija ("would have won") + hozirgi shart → Past Perfect: "had been". "Were" esa hozirgi natija uchun.'}
+]},
+{id:'l18',num:'18',title:'Wish (Istak mayli)',desc:'Wish bilan xohish va pushaymonlik ifodalash.',
+theory:[
+{h:'Wish + Past Simple — hozirgi istaklar',body:'<div class="example-box"><div class="en">I wish I lived near the sea. (Yashmayman, lekin xohlayman)</div></div>'},
+{h:'Wish + Past Perfect — o\'tgan pushaymonlik',body:'<div class="example-box"><div class="en">I wish I hadn\'t eaten so much. (Yedim, lekin afsuslanaman)</div></div>'},
+{h:'Wish + would — o\'zgarish istagi',body:'<div class="example-box"><div class="en">I wish it would stop raining.<br>I wish you would listen to me.</div></div>'},
+{h:'If only — kuchliroq wish',body:'<div class="example-box"><div class="en">If only I had more time!</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 "Wish" = Conditional\'ning qisqacha shakli:</strong></p><div class="formula">"I wish I HAD..." = "If I HAD..." (Type 2 — hozirgi istak)<br>"I wish I HAD DONE..." = "If I HAD DONE..." (Type 3 — o\'tgan pushaymon)<br>"I wish you WOULD..." = o\'zgarishni xohlash</div><div class="warn-box">⚠️ HOPE vs WISH:<br>"I hope it rains." = Yomg\'ir yog\'ishini umid qilaman (mumkin!)<br>"I wish it would rain." = Yomg\'ir yog\'sa edi (ehtimol yo\'q/past)<br><br>⚠️ WISH + WOULD = faqat o\'zgarish uchun, o\'zing haqingda emas!<br>"I wish I would be taller." ❌<br>"I wish I were taller." ✅<br>"I wish you would stop talking." ✅ (boshqadan o\'zgarish)<br><br>⚠️ IF ONLY = WISH ning kuchliroq shakli:<br>"If only I knew the answer!" = "I wish I knew..." (kuchliroq emotsiya)</div><p><strong>📚 Qayerdan kelgan?</strong> "Wish" Old English "wyscan" (xohlamoq) dan. Subjunctive (xayoliy mayl) bilan birga ishlatilishi XIV asrda rivojlangan.</p>'}
+],
+tests:[
+{q:'I wish I _____ fly like a bird.',opts:['could','can','would','will'],ans:0,exp:'"Wish + could" imkoniyat istagi.'},
+{q:'She wishes she _____ harder for the exam.',opts:['had studied','studied','has studied','would study'],ans:0,exp:'"Wish + Past Perfect" o\'tgan pushaymonlik.'},
+{q:'I wish it _____ rain every day.',opts:["didn't",'won\'t','doesn\'t','hadn\'t'],ans:0,exp:'"Wish + Past Simple" hozirgi istak: "didn\'t rain".'},
+{q:'He wishes he _____ the truth.',opts:['had told','told','has told','would told'],ans:0,exp:'"Wish + Past Perfect" o\'tgan pushaymon.'},
+{q:'I wish you _____ make so much noise!',opts:["wouldn't",'won\'t','don\'t','hadn\'t'],ans:0,exp:'"Wish + wouldn\'t" o\'zgarish istagi.'},
+{q:'If only I _____ more money right now.',opts:['had','have','would have','had had'],ans:0,exp:'"If only + Past Simple" hozirgi istak.'},
+{q:'She wishes she _____ in a bigger city.',opts:['lived','lives','would live','is living'],ans:0,exp:'"Wish + Past Simple" hozirgi istak.'},
+{q:'I wish I _____ that mistake.',opts:["hadn't made",'didn\'t make','won\'t make','not make'],ans:0,exp:'"Wish + hadn\'t made" o\'tgan xato uchun.'},
+{q:'I wish the weather _____ warmer right now.',opts:['would be','were','will be','is'],ans:1,exp:'"Wish + were" — hozirgi holat haqida istak. "Would be" — boshqa birovning o\'zgarishi uchun.'},
+{q:'She wishes she _____ that job offer last year.',opts:['accepts','would accept','accepted','had accepted'],ans:3,exp:'"Wish + Past Perfect" — o\'tgan o\'tkazib yuborilgan imkoniyat haqida afsus. "Last year" — o\'tgan!'},
+{q:'I wish my phone _____ out of battery all the time!',opts:["hadn't run",'doesn\'t run',"won't run","wouldn't run"],ans:3,exp:'"Wish + wouldn\'t" — takrorlanuvchi yoqimsiz holat haqida o\'zgarish istagi.'},
+{q:'If only I _____ him the truth from the very beginning.',opts:['tell','told','have told','had told'],ans:3,exp:'"If only + Past Perfect" — o\'tgan pushaymonlik: "had told". "Told" Past Simple — bu hozirgi istak bo\'lardi.'}
+]},
+{id:'l19',num:'19',title:'Indirect Speech',desc:'Bilvosita nutq — so\'z o\'zgarishi qoidalari.',
+theory:[
+{h:'Direct vs Indirect Speech',body:'<div class="example-box"><div class="en">Direct: He said, "I am tired."<br>Indirect: He said (that) he was tired.</div></div>'},
+{h:'Zamon o\'zgarishi (Backshift)',body:'<div class="table-wrap"><table><tr><th>Direct</th><th>Indirect</th></tr><tr><td>Present Simple</td><td>Past Simple</td></tr><tr><td>Present Continuous</td><td>Past Continuous</td></tr><tr><td>Past Simple</td><td>Past Perfect</td></tr><tr><td>will</td><td>would</td></tr><tr><td>can</td><td>could</td></tr><tr><td>must</td><td>had to</td></tr></table></div>'},
+{h:'So\'roq va buyruq gaplari',body:'<div class="example-box"><div class="en">Direct: "Do you like coffee?" → She asked if I liked coffee.<br>"Sit down!" → He told me to sit down.</div></div>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 BACKSHIFT — zamon orqaga suradi:</strong></p><div class="formula">Present → Past<br>Past → Past Perfect<br>will → would<br>can → could<br>must → had to</div><div class="warn-box">⚠️ SAID vs TOLD:<br>"She said she was tired." ✅ (said + that)<br>"She told she was tired." ❌<br>"She told me she was tired." ✅ (told + kimga + that)<br><br>⚠️ SO\'ROQ GAPDA GAP TARTIBI:<br>Direct: "Where does he live?"<br>Indirect: She asked where he LIVED. (so\'roq tartibi emas!)<br><br>⚠️ BUYRUQ:<br>"Come here!" → She told him TO COME (not that come)<br>"Don\'t go!" → She told him NOT TO GO</div><p><strong>📚 Qayerdan kelgan?</strong> Indirect speech Lotin "oratio obliqua" dan. Inglizcha backshift qoidasi XVI–XVII asrlarda mustahkamlangan.</p>'}
+],
+tests:[
+{q:'"I am happy," she said. → She said she _____ happy.',opts:['was','is','were','has been'],ans:0,exp:'Present Simple → Past Simple.'},
+{q:'"I will call you," he said. → He said he _____ call me.',opts:['would','will','could','shall'],ans:0,exp:'"will" → "would"'},
+{q:'"Can you help?" she asked. → She asked if I _____ help.',opts:['could','can','would','will'],ans:0,exp:'"can" → "could"'},
+{q:'"Don\'t touch that!" → He told me _____ that.',opts:['not to touch','to not touch','don\'t touch','not touch'],ans:0,exp:'Negative buyruq: told + not to + verb.'},
+{q:'"We have finished," they said. → They said they _____.',opts:['had finished','have finished','finished','were finishing'],ans:0,exp:'Present Perfect → Past Perfect.'},
+{q:'"Where do you live?" → She asked where I _____.',opts:['lived','live','am living','had lived'],ans:0,exp:'Present Simple → Past Simple.'},
+{q:'"I must leave," he said. → He said he _____ leave.',opts:['had to','must','should','needed'],ans:0,exp:'"must" → "had to"'},
+{q:'"Come here!" → She told him _____ there.',opts:['to come','come','coming','came'],ans:0,exp:'Buyruq: told + to + verb.'},
+{q:'She _____ me that she had already eaten.',opts:['said to','told to','spoke','told'],ans:3,exp:'"Told + me" = indirect speech. "Said to me" ham mumkin, lekin "told" ko\'proq ishlatiladi. "Said" alone emas!'},
+{q:'"I was working at 6 PM," he said. → He said he _____ at 6 PM.',opts:['is working','was working','had been working','worked'],ans:2,exp:'Past Continuous → Past Perfect Continuous: "had been working".'},
+{q:'The teacher said: "Study every day." → The teacher told us _____ every day.',opts:['to study','that study','that we study','studying'],ans:0,exp:'Buyruq → told + us + TO + verb: "to study".'},
+{q:'"I don\'t know where my keys are," she said. → She said she _____ where her keys _____.',opts:['didn\'t know / were','doesn\'t know / are','hadn\'t known / had been','didn\'t know / had been'],ans:0,exp:'Present Simple → Past Simple ikkala qismda: "didn\'t know" + "were".'}
+]},
+{id:'l20',num:'20',title:'Conjunctions',desc:'Bog\'lovchilar — though, although, however, despite, in spite of.',
+theory:[
+{h:'Contrast — Qarama-qarshi ma\'no',body:'<ul><li><strong>Although / Even though / Though</strong> — garchi (gap boshida/o\'rtada)</li><li><strong>However</strong> — lekin (gap boshida, vergul bilan)</li><li><strong>Despite / In spite of</strong> — qaramasdan (ot yoki -ing bilan)</li></ul>'},
+{h:'Although vs Despite',body:'<div class="formula">Although + subject + verb<br>Despite/In spite of + noun/-ing</div><div class="example-box"><div class="en">Although it was raining, we went out.<br>Despite the rain, we went out.</div></div>'},
+{h:'Other conjunctions',body:'<ul><li><strong>Because/Since/As</strong> — chunki</li><li><strong>So that/In order to</strong> — uchun</li><li><strong>Unless</strong> — agar...bo\'lmasa</li><li><strong>As long as</strong> — ...shartida</li></ul>'},
+{h:'💡 Sodda tushunish yo\'li',body:'<p><strong>🔑 Eng ko\'p aralashtirilgan juftlar:</strong></p><div class="formula">ALTHOUGH + gap (subj + verb): "Although it was cold..."<br>DESPITE + ot/-ing: "Despite the cold..." / "Despite being cold..."</div><div class="warn-box">⚠️ DESPITE vs ALTHOUGH:<br>"Despite it was cold..." ❌ (despite + gap bo\'lmaydi!)<br>"Despite the cold weather..." ✅ (despite + ot)<br>"Despite being cold..." ✅ (despite + -ing)<br><br>⚠️ HOWEVER (contrast) vs HOW + EVER:<br>"However, I went out." = Lekin, chiqib ketdim. (gap boshida = contrast)<br>"However cold it is..." = Qanchalik sovuq bo\'lsa ham. (+ adj = however + adj)<br><br>⚠️ IN SPITE OF vs DESPITE:<br>Ikkisi bir xil ma\'no, faqat yozilishi boshqa:<br>"Despite the rain" = "In spite of the rain" ✅</div><p><strong>📚 Qayerdan kelgan?</strong> "Although" Old English "eall þeah" (butunlay shunga qaramasdan) dan. "Despite" Lotin "despicere" (mensimaslik) dan. XIV asrda inglizchaga kirgan.</p>'}
+],
+tests:[
+{q:'_____ it was cold, she didn\'t wear a coat.',opts:['Although','Despite','However','In spite'],ans:0,exp:'"Although" + subject + verb.'},
+{q:'_____ the cold weather, she didn\'t wear a coat.',opts:['Despite','Although','However','Even though'],ans:0,exp:'"Despite" + noun phrase.'},
+{q:'I studied hard. _____, I failed the exam.',opts:['However','Although','Despite','Because'],ans:0,exp:'"However" gap boshida qarama-qarshilik.'},
+{q:'She went out _____ of the rain.',opts:['in spite','despite','although','however'],ans:0,exp:'"In spite of"'},
+{q:'I\'ll help you _____ long as you help me too.',opts:['as','so','in','that'],ans:0,exp:'"As long as" shartida.'},
+{q:'He left early _____ catch the train.',opts:['in order to','so that','although','because'],ans:0,exp:'"In order to" + infinitive.'},
+{q:'_____ being tired, he continued working.',opts:['Despite','Although','However','Even'],ans:0,exp:'"Despite" + -ing.'},
+{q:'She won\'t come _____ you invite her.',opts:['unless','although','despite','however'],ans:0,exp:'"Unless" agar taklif qilmasangiz.'},
+{q:'_____ she studied all night, she still failed.',opts:['Despite','In spite','However','Even though'],ans:3,exp:'"Even though" + subject + verb. "Despite" + ot/-ing kerak bo\'ladi, gap emas.'},
+{q:'He succeeded _____ all the difficulties.',opts:['although','even though','however','despite'],ans:3,exp:'"Despite" + ot (difficulties). "Although" + gap kerak bo\'ladi.'},
+{q:'I like him _____ his faults.',opts:['although','even though','however','in spite of'],ans:3,exp:'"In spite of" + ot (his faults). "Although" + gap bo\'lishi kerak.'},
+{q:'_____ I tried, I couldn\'t open the door.',opts:['Despite','In spite of','However hard','Although hard'],ans:2,exp:'"However hard I tried" = Qanchalik harakat qilmasin. "However" + adj/adv + subj + verb.'}
+]},
+{id:'l21',num:'21',title:'All Relative Clauses',desc:'Barcha relative clause turlarini takrorlash.',
+theory:[
+{h:'Qisqacha xulosa',body:'<div class="table-wrap"><table><tr><th>So\'z</th><th>Qachon</th><th>Misol</th></tr><tr><td>who</td><td>odam (subj)</td><td>The man who called</td></tr><tr><td>whom</td><td>odam (obj)</td><td>The man whom I met</td></tr><tr><td>which</td><td>narsa/hayvon</td><td>The car which runs</td></tr><tr><td>that</td><td>defining (ikkalasi)</td><td>The only thing that</td></tr><tr><td>whose</td><td>egalik</td><td>The girl whose bag</td></tr><tr><td>where</td><td>joy</td><td>The city where I</td></tr><tr><td>when</td><td>vaqt</td><td>The day when we</td></tr><tr><td>why</td><td>reason dan keyin</td><td>The reason why she</td></tr></table></div>'},
+{h:'💡 Sodda tushunish — Umumiy xulosa',body:'<div class="warn-box">⚠️ TOP ADASHILADIGAN HOLATLAR:<br>1) Non-defining\'da THAT emas → WHO/WHICH<br>2) EVERYTHING/SOMETHING/NOTHING + THAT (which emas)<br>3) Preposition dan keyin WHOM (who emas rasmiy)<br>4) THE ONLY/FIRST/LAST + THAT afzal<br>5) WHOSE = egalik (odam ham, narsa ham uchun)</div>'}
+],
+tests:[
+{q:'The hotel _____ we stayed was expensive.',opts:['where','when','which','who'],ans:0,exp:'"Where" joy.'},
+{q:'Do you know the man _____ car is red?',opts:['whose','who','which','that'],ans:0,exp:'"Whose" egalik.'},
+{q:'I remember the year _____ we moved.',opts:['when','where','why','that'],ans:0,exp:'"When" vaqt.'},
+{q:'That\'s the reason _____ she cried.',opts:['why','when','where','whose'],ans:0,exp:'"Why" sabab.'},
+{q:'The book, _____ I borrowed from him, is great.',opts:['which','that','who','whose'],ans:0,exp:'Non-defining (vergul) + narsa → "which".'},
+{q:'The woman _____ he married is a lawyer.',opts:['whom','who','which','that'],ans:0,exp:'"Whom" object (rasmiy).'},
+{q:'This is the park _____ I used to play.',opts:['where','when','which','who'],ans:0,exp:'"Where" joy.'},
+{q:'The scientist _____ discovered this won a prize.',opts:['who','which','whose','whom'],ans:0,exp:'"Who" odam, subj.'},
+{q:'Nothing _____ he says makes any sense to me.',opts:['who','which','whom','that'],ans:3,exp:'"Nothing" dan keyin FAQAT "that" ishlatiladi! "Which" noto\'g\'ri.'},
+{q:'The company _____ headquarters is in London employs 5,000 people.',opts:['which','who','that','whose'],ans:3,exp:'"Whose headquarters" = kompaniyaning bosh ofisi. Narsa ham "whose" bilan egalik bildirishi mumkin.'},
+{q:'Is there anyone _____ has seen my keys?',opts:['which','whose','whom','who'],ans:3,exp:'"Anyone" = odam → "who". "Whom" object uchun ishlatiladi.'},
+{q:'The village _____ I grew up no longer exists.',opts:['which','when','whose','where'],ans:3,exp:'"Village" joy → "where". "Which" ham mumkin: "the village which I grew up IN" (preposition bilan).'}
+]},
+{id:'l22',num:'22',title:'All Modal Verbs',desc:'Barcha modal fe\'llarni takrorlash.',
+theory:[
+{h:'Modal verbs xulosa',body:'<div class="table-wrap"><table><tr><th>Modal</th><th>Asosiy ma\'no</th><th>Misol</th></tr><tr><td>can</td><td>imkoniyat (hozir)</td><td>I can swim.</td></tr><tr><td>could</td><td>imkoniyat (o\'tgan)/iltimos</td><td>Could you help?</td></tr><tr><td>may</td><td>ruxsat/ehtimol 50%</td><td>May I go?</td></tr><tr><td>might</td><td>kuchsiz ehtimol 30%</td><td>It might rain.</td></tr><tr><td>must</td><td>majburiyat/xulosa 95%</td><td>You must go.</td></tr><tr><td>have to</td><td>tashqi majburiyat</td><td>I have to work.</td></tr><tr><td>should</td><td>maslahat</td><td>You should eat well.</td></tr><tr><td>will</td><td>kelajak/va\'da</td><td>I will call.</td></tr><tr><td>would</td><td>xushmuomalalik/o\'tgan odat</td><td>Would you like?</td></tr><tr><td>shall</td><td>taklif (we/I)</td><td>Shall we go?</td></tr></table></div>'},
+{h:'💡 Sodda tushunish — Umumiy xulosa',body:'<div class="warn-box">⚠️ ENG KO\'P ARALASHTIRILGAN JUFTLAR:<br>MUST (ichki) vs HAVE TO (tashqi)<br>MUSTN\'T (taqiq) vs DON\'T HAVE TO (shart emas)<br>CAN (norasmiy ruxsat) vs MAY (rasmiy ruxsat)<br>MIGHT (30%) vs MAY (50%) vs MUST (95% xulosa)<br>WILL (qaror) vs WOULD (xushmuomala/o\'tgan odat)</div>'}
+],
+tests:[
+{q:'You _____ be tired after such a long trip.',opts:['must','should','might','can'],ans:0,exp:'"Must" mantiqiy xulosa 95%.'},
+{q:'_____ I borrow your pen?',opts:['May','Must','Shall','Would'],ans:0,exp:'"May" rasmiy ruxsat.'},
+{q:'She _____ swim when she was five.',opts:['could','can','might','would'],ans:0,exp:'"Could" o\'tgan imkoniyat.'},
+{q:'You _____ eat more vegetables.',opts:['should','must to','shall','may to'],ans:0,exp:'"Should" maslahat.'},
+{q:'_____ we dance?',opts:['Shall','Will','Would','Must'],ans:0,exp:'"Shall we" taklif.'},
+{q:'It _____ snow tonight.',opts:['might','musts','will to','can'],ans:0,exp:'"Might" ehtimol.'},
+{q:'You _____ wear a helmet when cycling.',opts:['have to','must','should','can'],ans:0,exp:'"Have to" qoida.'},
+{q:'_____ you like some help?',opts:['Would','Will','Shall','Must'],ans:0,exp:'"Would you like" xushmuomalalik.'},
+{q:'She _____ have left already — her coat isn\'t here.',opts:['should','will','shall','must'],ans:3,exp:'"Must have + PP" = o\'tgan haqida 95% xulosa. "Should have" = kerak edi (afsus).'},
+{q:'You _____ have called me — why didn\'t you?',opts:['must','might','will','should'],ans:3,exp:'"Should have called" = qo\'ng\'iroq qilishingiz kerak edi (afsus/tanqid).'},
+{q:'He _____ be the new manager — I saw his name on the door.',opts:['might','may','should','must'],ans:3,exp:'"Must be" 95% mantiqiy xulosa — hozirgi. "May/might" = uncertian.'},
+{q:'In my childhood, I _____ visit my grandparents every Sunday.',opts:['will','shall','must','would'],ans:3,exp:'"Would" o\'tgan odatiy harakat. "Used to visit" ham to\'g\'ri. "Will" kelajak uchun.'}
+]},
+{id:'l23',num:'23',title:'All Passive Sentences',desc:'Barcha passive voice turlarini takrorlash.',
+theory:[
+{h:'Passive — to\'liq jadval',body:'<div class="table-wrap"><table><tr><th>Zamon</th><th>Passive shakli</th><th>Misol</th></tr><tr><td>Present Simple</td><td>is/are + PP</td><td>It is made.</td></tr><tr><td>Past Simple</td><td>was/were + PP</td><td>It was made.</td></tr><tr><td>Future</td><td>will be + PP</td><td>It will be made.</td></tr><tr><td>Present Cont.</td><td>is/are being + PP</td><td>It is being made.</td></tr><tr><td>Present Perfect</td><td>has/have been + PP</td><td>It has been made.</td></tr><tr><td>Past Perfect</td><td>had been + PP</td><td>It had been made.</td></tr><tr><td>Modal</td><td>modal + be + PP</td><td>It must be made.</td></tr></table></div>'},
+{h:'💡 Sodda tushunish — Umumiy xulosa',body:'<div class="warn-box">⚠️ TOP XATOLAR:<br>Future: "will BE + PP" — BE unutilmaydi!<br>Perfect: "has BEEN + PP" — BEEN, not just "has + PP"<br>Modal: "modal + BE + PP" — to kerak emas!<br>Subject bilan moslik: singular (is/was) vs plural (are/were)</div>'}
+],
+tests:[
+{q:'The report _____ by the manager every week.',opts:['is reviewed','reviews','reviewed','reviewing'],ans:0,exp:'Present Simple Passive.'},
+{q:'A new bridge _____ next year.',opts:['will be built','is built','was built','built'],ans:0,exp:'Future Passive.'},
+{q:'The documents _____ before the meeting.',opts:['had been prepared','have prepare','prepared','preparing'],ans:0,exp:'Past Perfect Passive.'},
+{q:'All passengers _____ to show ID.',opts:['are required','require','required','requiring'],ans:0,exp:'Present Passive.'},
+{q:'The phone _____ at the moment.',opts:['is being repaired','is repaired','repaired','was repairing'],ans:0,exp:'Present Continuous Passive.'},
+{q:'The letter _____ yet.',opts:["hasn't been sent",'wasn\'t sent','didn\'t sent','not sending'],ans:0,exp:'Present Perfect Passive, salbiy.'},
+{q:'The project _____ by tomorrow.',opts:['must be completed','must completed','must to complete','is must complete'],ans:0,exp:'Modal Passive.'},
+{q:'The students _____ the results last Friday.',opts:['were given','gave','have given','giving'],ans:0,exp:'Past Passive.'},
+{q:'The suspect _____ for questioning but later released.',opts:['had arrested','has been arrested','was arrested','is arrested'],ans:2,exp:'Past Simple Passive: "was arrested". "Had been" — Past Perfect bo\'lardi (undan oldinroq).'},
+{q:'By the time the ambulance arrived, the patient _____ by a doctor.',opts:['was treated','is treated','has been treated','had been treated'],ans:3,exp:'"By the time" → Past Perfect Passive: "had been treated". Undan oldin bo\'lgan.'},
+{q:'This type of mistake _____ easily if you read the instructions.',opts:['can avoided','can to be avoided','could avoided','can be avoided'],ans:3,exp:'"Can be avoided" — Modal Passive. "To" kerak emas modal dan keyin!'},
+{q:'The results _____ to students as soon as possible.',opts:['are going to give','will gave','will be given','are given'],ans:2,exp:'"Will be given" — Future Passive. "As soon as possible" kelajak vaqt. "Are given" Present Passive bo\'lardi.'}
+]},
+{id:'l24',num:'24',title:'All Conditionals',desc:'Barcha conditional turlarini takrorlash.',
+theory:[
+{h:'Conditionals xulosa',body:'<div class="table-wrap"><table><tr><th>Tur</th><th>If shart</th><th>Natija</th><th>Ma\'no</th></tr><tr><td>Type 0</td><td>Pres. Simple</td><td>Pres. Simple</td><td>Doim rost</td></tr><tr><td>Type 1</td><td>Pres. Simple</td><td>will + inf</td><td>Haqiqiy kelajak</td></tr><tr><td>Type 2</td><td>Past Simple</td><td>would + inf</td><td>Hozirgi xayoliy</td></tr><tr><td>Type 3</td><td>Past Perfect</td><td>would have + PP</td><td>O\'tgan xayoliy</td></tr><tr><td>Mixed</td><td>aralash</td><td>aralash</td><td>Aralash vaqt</td></tr></table></div>'},
+{h:'💡 Sodda tushunish — Umumiy xulosa',body:'<div class="warn-box">⚠️ TOP ADASHILADIGAN JOYLAR:<br>IF CLAUSE DA WILL ISHLATILMAYDI (Type 1,2,3 da)<br>"If I were you" — WERE (not was) rasmiy<br>Type 3 natija: "would HAVE + PP" (not would + PP)<br>Mixed: natija "now/today" bilan = hozirgi "would be"<br>"Unless" = "if not" — ikki salbiy aralashmaslik!</div>'}
+],
+tests:[
+{q:'If you _____ water, it turns to ice.',opts:['freeze','froze','will freeze','frozen'],ans:0,exp:'Type 0.'},
+{q:'If I win the lottery, I _____ a house.',opts:['will buy','would buy','bought','buy'],ans:0,exp:'Type 1.'},
+{q:'If she _____ harder, she would pass.',opts:['studied','studies','would study','had studied'],ans:0,exp:'Type 2.'},
+{q:'If they had left earlier, they _____ the train.',opts:['would have caught','would catch','caught','had caught'],ans:0,exp:'Type 3.'},
+{q:'If I _____ you, I\'d apologize.',opts:['were','was','am','had been'],ans:0,exp:'Type 2 "If I were you".'},
+{q:'She _____ here now if she hadn\'t moved away.',opts:['would be','would have been','had been','was'],ans:0,exp:'Mixed hozirgi natija.'},
+{q:'Unless you _____ harder, you won\'t succeed.',opts:['work','worked','will work','working'],ans:0,exp:'"Unless" + Present Simple.'},
+{q:'If he had taken his medicine, he _____ better now.',opts:['would feel','would have felt','feels','had felt'],ans:0,exp:'Mixed hozirgi natija.'},
+{q:'If only she _____ her phone with her, she could have called for help.',opts:['had','has','would have','had had'],ans:3,exp:'"If only + Past Perfect" → "had had". O\'tgan pushaymon + "could have called" Type 3 natijasi.'},
+{q:'Should he _____ any problems, please contact me immediately.',opts:['have','has','had','having'],ans:0,exp:'"Should he have..." = "If he should have..." — formal/rare inverted conditional. Base verb kerak.'},
+{q:'We wouldn\'t be in this mess now if someone _____ the report properly.',opts:['checks','had checked','would check','checked'],ans:1,exp:'Mixed: hozirgi natija ("wouldn\'t be now") + o\'tgan shart → "had checked" (Past Perfect).'},
+{q:'If the train _____ on time, we could have caught our flight.',opts:['would arrive','arrived','had arrived','arrives'],ans:2,exp:'Type 3: If + Past Perfect ("had arrived") → would have + PP. "Arrived" Type 2 bo\'lardi.'}
+]}
+];
+
+const irrTests=[
+{q:'go — went — _____',opts:['gone','goed','goes','going'],ans:0,exp:'go → went → gone'},
+{q:'break — _____ — broken',opts:['broke','break','broken','braked'],ans:0,exp:'break → broke → broken'},
+{q:'take — took — _____',opts:['taken','taked','took','taking'],ans:0,exp:'take → took → taken'},
+{q:'write — _____ — written',opts:['wrote','writed','written','writes'],ans:0,exp:'write → wrote → written'},
+{q:'speak — spoke — _____',opts:['spoken','speaked','speaks','speaking'],ans:0,exp:'speak → spoke → spoken'},
+{q:'buy — _____ — bought',opts:['bought','buyed','buys','buy'],ans:0,exp:'buy → bought → bought'},
+{q:'know — knew — _____',opts:['known','knowed','knows','knowing'],ans:0,exp:'know → knew → known'},
+{q:'eat — ate — _____',opts:['eaten','eated','eats','eating'],ans:0,exp:'eat → ate → eaten'},
+{q:'fly — flew — _____',opts:['flown','flyed','flies','flew'],ans:0,exp:'fly → flew → flown'},
+{q:'swim — swam — _____',opts:['swum','swimed','swims','swimming'],ans:0,exp:'swim → swam → swum'},
+{q:'drink — _____ — drunk',opts:['drinked','drink','drank','drunk'],ans:2,exp:'drink → DRANK → drunk. "Drunk" = Past Participle, "drank" = Past Simple!'},
+{q:'begin — began — _____',opts:['began','beginned','beginning','begun'],ans:3,exp:'begin → began → BEGUN. Sing-sang-sung patterniga o\'xshash: i→a→u'}
+];
+
+const navMenu=document.getElementById('nav-menu');
+LESSONS.forEach(l=>{
+  const item=document.createElement('div');
+  item.className='nav-item';item.id='nav-'+l.id;
+  item.innerHTML=`<span class="nav-dot"></span><span class="nav-num">${l.num}</span><span>${l.title}</span>`;
+  item.onclick=()=>showPage(l.id);navMenu.appendChild(item);
+});
+
+const grid=document.getElementById('home-grid');
+LESSONS.forEach(l=>{
+  const card=document.createElement('div');card.className='lesson-card';
+  card.innerHTML=`<div class="lc-num">Lesson ${l.num}</div><div class="lc-title">${l.title}</div><div class="lc-status"><span class="dot-grey" id="dot-${l.id}"></span><span id="status-${l.id}">Boshlanmagan</span></div>`;
+  card.onclick=()=>showPage(l.id);grid.appendChild(card);
+});
+
+const main=document.getElementById('main-content');
+LESSONS.forEach(l=>{
+  const page=document.createElement('div');
+  page.id='page-'+l.id;page.className='lesson-page';
+  let html=`<div class="lesson-header"><div class="lesson-tag">LESSON ${l.num}</div><div class="lesson-title">${l.title}</div><div class="lesson-desc">${l.desc}</div></div>`;
+  l.theory.forEach(t=>{
+    const isSodda=t.h.includes('Sodda tushunish');
+    if(isSodda){
+      html+=`<div class="sodda-card"><h3>${t.h}</h3>${t.body}</div>`;
+    } else {
+      html+=`<div class="theory-card"><h3>${t.h}</h3>${t.body}</div>`;
+    }
+  });
+  html+=`<div class="test-section"><h3>🧪 Testlar (${l.tests.length} ta savol — oxirgi 4 ta qiyinroq <span class="hard-badge">🔥 QIYIN</span>)</h3><div id="tests-${l.id}"></div><div class="check-btn"><button class="btn btn-primary" onclick="checkTests('${l.id}')">Tekshirish</button><button class="btn btn-outline" onclick="resetTests('${l.id}')">Qayta boshlash</button><span class="score-badge" id="score-${l.id}"></span></div></div>`;
+  page.innerHTML=html;main.appendChild(page);
+  renderTests(l.id,l.tests);
+});
+
+renderTests('irregular',irrTests);
+
+function renderTests(id,tests){
+  const container=document.getElementById('tests-'+id);
+  if(!container)return;container.innerHTML='';
+  tests.forEach((t,i)=>{
+    const letters=['A','B','C','D'];
+    const isHard=i>=8;
+    let optsHtml=t.opts.map((o,j)=>`<div class="option" id="opt-${id}-${i}-${j}" onclick="selectOpt('${id}',${i},${j},${t.ans})"><span class="option-letter">${letters[j]}</span>${o}</div>`).join('');
+    container.innerHTML+=`<div class="question-card${isHard?' hard-q':''}"><div class="q-num">Savol ${i+1}${isHard?' 🔥':''}</div><div class="q-text">${t.q}</div><div class="options">${optsHtml}</div><div class="q-feedback" id="fb-${id}-${i}"></div></div>`;
+  });
+}
+
+const answers={};
+function selectOpt(id,qi,oi,correct){
+  const key=`${id}-${qi}`;
+  if(answers[key]!==undefined)return;
+  const totalOpts=document.querySelectorAll(`[id^="opt-${id}-${qi}-"]`).length;
+  for(let j=0;j<totalOpts;j++){const el=document.getElementById(`opt-${id}-${qi}-${j}`);if(el)el.onclick=null;}
+  answers[key]=oi;
+  const chosen=document.getElementById(`opt-${id}-${qi}-${oi}`);
+  if(chosen)chosen.classList.add('selected');
+}
+
+function checkTests(id){
+  const lessonData=LESSONS.find(l=>l.id===id);
+  const tests=id==='irregular'?irrTests:(lessonData?lessonData.tests:[]);
+  let correct=0;
+  tests.forEach((t,i)=>{
+    const key=`${id}-${i}`;const chosen=answers[key];
+    const fb=document.getElementById(`fb-${id}-${i}`);
+    const correctEl=document.getElementById(`opt-${id}-${i}-${t.ans}`);
+    if(chosen===undefined){if(fb){fb.textContent='⚠️ Javob tanlanmagan';fb.className='q-feedback show fail';}return;}
+    if(chosen===t.ans){correct++;const el=document.getElementById(`opt-${id}-${i}-${chosen}`);if(el)el.classList.add('correct');if(fb){fb.textContent='✅ To\'g\'ri! '+t.exp;fb.className='q-feedback show ok';}}
+    else{const el=document.getElementById(`opt-${id}-${i}-${chosen}`);if(el)el.classList.add('wrong');if(correctEl)correctEl.classList.add('correct');if(fb){fb.textContent=`❌ Noto\'g\'ri. To\'g\'ri: ${t.opts[t.ans]}. ${t.exp}`;fb.className='q-feedback show fail';}}
+  });
+  const pct=Math.round(correct/tests.length*100);
+  const badge=document.getElementById(`score-${id}`);
+  if(badge){badge.textContent=`${correct}/${tests.length} — ${pct}%`;badge.className='score-badge show';badge.style.background=pct>=70?'rgba(63,185,80,.15)':'rgba(248,81,73,.15)';badge.style.color=pct>=70?'var(--accent2)':'var(--danger)';badge.style.border=`1px solid ${pct>=70?'rgba(63,185,80,.3)':'rgba(248,81,73,.3)'}`;}
+  if(pct>=60&&id!=='home')markDone(id);
+  updateProgress();
+}
+
+const doneSet=new Set();
+function markDone(id){
+  doneSet.add(id);
+  const navEl=document.getElementById('nav-'+id);if(navEl)navEl.classList.add('done');
+  const dot=document.getElementById('dot-'+id);const status=document.getElementById('status-'+id);
+  if(dot)dot.className='dot-green';if(status)status.textContent='✓ Bajarildi';
+}
+
+function updateProgress(){
+  const total=LESSONS.length+2;const done=doneSet.size;const pct=Math.round(done/total*100);
+  document.getElementById('prog-fill').style.width=pct+'%';document.getElementById('prog-text').textContent=pct+'%';
+}
+
+function resetTests(id){
+  const lessonData=LESSONS.find(l=>l.id===id);
+  const tests=id==='irregular'?irrTests:(lessonData?lessonData.tests:[]);
+  tests.forEach((t,i)=>{delete answers[`${id}-${i}`];});
+  renderTests(id,tests);
+  const badge=document.getElementById(`score-${id}`);if(badge)badge.className='score-badge';
+}
+
+function showPage(id){
+  document.querySelectorAll('.lesson-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const page=document.getElementById('page-'+id);const nav=document.getElementById('nav-'+id);
+  if(page)page.classList.add('active');if(nav)nav.classList.add('active');
+  document.getElementById('main-content').scrollTop=0;
+  document.getElementById('sidebar').classList.remove('open');
+}
+showPage('home');
+</script>
+</body>
+</html>
